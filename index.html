@@ -1,0 +1,2941 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>Kantor Virtual Karsagon — Sistem Terpadu Karsagon DATA Carestimase V31</title>
+  <style>
+    :root {
+      --navy-deep: #071324;
+      --navy-surface: #0E223D;
+      --navy-card: #132C4E;
+      --navy-elevated: #18365E;
+      --navy-input: #050E1B;
+      --border-navy: #23436E;
+      --gold: #F59E0B;
+      --gold-hover: #D97706;
+      --gold-light: #FDE68A;
+      --gold-tint: rgba(245, 158, 11, 0.14);
+      --green: #16A34A;
+      --green-bright: #22C55E;
+      --green-tint: rgba(34, 197, 94, 0.14);
+      --red: #EF4444;
+      --red-tint: rgba(239, 68, 68, 0.15);
+      --sky: #38BDF8;
+      --text-white: #F8FAFC;
+      --text-body: #E2E8F0;
+      --text-muted: #94A3B8;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+      --shadow-main: 0 12px 30px rgba(3, 9, 20, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--navy-deep);
+      color: var(--text-white);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ================= HEADER & NAVIGATION ================= */
+    .topbar {
+      background: rgba(7, 19, 36, 0.96);
+      border-bottom: 2px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--navy-surface);
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--text-white);
+      line-height: 1.25;
+    }
+
+    .brand-title span {
+      color: var(--gold);
+    }
+
+    .brand-subtitle {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: var(--navy-surface);
+      color: var(--text-body);
+      border: 1px solid var(--border-navy);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .nav-btn.gold {
+      background: var(--gold);
+      color: var(--navy-deep);
+      border-color: var(--gold);
+      font-weight: 800;
+    }
+
+    .nav-btn.gold:hover {
+      background: var(--gold-hover);
+      color: #FFFFFF;
+    }
+
+    /* ================= LAYOUT & HERO ================= */
+    .main-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 26px 20px 96px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(145deg, var(--navy-surface) 0%, #091930 100%);
+      border: 1px solid var(--border-navy);
+      border-left: 5px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow-main);
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 920px) {
+      .hero-banner {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-tint);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--gold-light);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 12px;
+    }
+
+    .hero-heading {
+      font-size: clamp(1.45rem, 2.8vw, 2rem);
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 10px;
+      color: var(--text-white);
+    }
+
+    .hero-heading span {
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      font-size: 0.92rem;
+      color: var(--text-body);
+      margin-bottom: 16px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .trust-item {
+      background: rgba(7, 19, 36, 0.75);
+      border: 1px solid var(--border-navy);
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.77rem;
+      color: var(--text-body);
+      font-weight: 600;
+    }
+
+    .ara-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border-navy);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .ara-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .ara-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ara-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--navy-deep);
+      font-weight: 900;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ara-text {
+      font-size: 0.83rem;
+      color: var(--text-body);
+      background: rgba(7, 19, 36, 0.65);
+      border: 1px solid var(--border-navy);
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+    }
+
+    /* ================= SECTION HEADERS & PANELS ================= */
+    .section-block {
+      margin-bottom: 34px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--text-white);
+    }
+
+    .section-title span {
+      color: var(--gold);
+    }
+
+    .section-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .panel-box {
+      background: var(--navy-surface);
+      border: 1px solid var(--border-navy);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-main);
+    }
+
+    @media (max-width: 640px) {
+      .panel-box {
+        padding: 18px 15px;
+      }
+    }
+
+    /* ================= 4 LOKET TABS ================= */
+    .loket-grid-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 960px) {
+      .loket-grid-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .loket-grid-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .loket-tab {
+      background: var(--navy-card);
+      border: 1.5px solid var(--border-navy);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text-white);
+      transition: all 0.18s ease;
+    }
+
+    .loket-tab:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .loket-tab.active {
+      background: linear-gradient(145deg, #1A3863 0%, var(--navy-surface) 100%);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--gold);
+    }
+
+    .loket-num {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .loket-tab.active .loket-num {
+      background: var(--gold);
+      color: var(--navy-deep);
+    }
+
+    .loket-name {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .loket-caption {
+      display: block;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .loket-pane {
+      display: none;
+    }
+
+    .loket-pane.active {
+      display: block;
+    }
+
+    /* ================= FORMS & INPUTS ================= */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .split-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-group {
+      margin-bottom: 13px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--text-body);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--navy-input);
+      color: var(--text-white);
+      border: 1px solid var(--border-navy);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .calc-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border-navy);
+      border-top: 3px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .calc-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .price-highlight {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--text-white);
+      margin: 8px 0;
+    }
+
+    .rule-banner {
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.81rem;
+      margin: 10px 0 14px;
+      line-height: 1.45;
+    }
+
+    .rule-banner.amber {
+      background: var(--gold-tint);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--gold-light);
+    }
+
+    .rule-banner.green {
+      background: var(--green-tint);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #BBF7D0;
+    }
+
+    .rule-banner.red {
+      background: var(--red-tint);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #FECACA;
+    }
+
+    /* ================= BUTTONS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+      text-decoration: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy-deep);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: var(--gold-hover);
+      color: #FFFFFF;
+    }
+
+    .btn-green {
+      background: var(--green-bright);
+      color: #042410;
+    }
+
+    .btn-green:hover:not(:disabled) {
+      background: var(--green);
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-body);
+      border: 1px solid var(--border-navy);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.78rem;
+    }
+
+    /* ================= PORTAL REVIEW V31 & WATERMARK ================= */
+    .va-box {
+      background: var(--navy-input);
+      border: 1.5px dashed var(--gold);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin: 12px 0;
+    }
+
+    .va-number {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.32rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--gold-light);
+      margin: 4px 0;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .status-badge.unpaid {
+      background: var(--gold-tint);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+    }
+
+    .status-badge.paid {
+      background: var(--green-tint);
+      border: 1px solid var(--green-bright);
+      color: #86EFAC;
+    }
+
+    .preview-vault {
+      position: relative;
+      background: #F8FAFC;
+      color: #0F172A;
+      border-radius: var(--radius-md);
+      padding: 24px;
+      border: 2px solid var(--border-navy);
+      overflow: hidden;
+      min-height: 360px;
+    }
+
+    .preview-vault.locked-copy {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .watermark-layer {
+      position: absolute;
+      inset: -40%;
+      pointer-events: none;
+      z-index: 15;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: center;
+      justify-content: center;
+      gap: 44px 36px;
+      transform: rotate(-26deg);
+      opacity: 0.24;
+    }
+
+    .watermark-text {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #B91C1C;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      border: 2px solid #B91C1C;
+      padding: 4px 10px;
+      text-transform: uppercase;
+    }
+
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-top: 12px;
+    }
+
+    .doc-table th,
+    .doc-table td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .doc-table th {
+      background: #0E223D;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .doc-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .masked-blur {
+      filter: blur(4.5px);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    /* ================= INTERNAL OFFICE (PIN 1234) ================= */
+    .floating-pin-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 95;
+      background: var(--navy-surface);
+      color: var(--gold-light);
+      border: 2px solid var(--gold);
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .floating-pin-btn:hover {
+      background: var(--gold);
+      color: var(--navy-deep);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 10, 20, 0.86);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--navy-surface);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      width: 100%;
+      max-width: 410px;
+      box-shadow: var(--shadow-main);
+    }
+
+    .internal-wrapper {
+      display: none;
+      margin-top: 36px;
+      border-top: 3px solid var(--gold);
+      padding-top: 28px;
+    }
+
+    .internal-wrapper.unlocked {
+      display: block;
+    }
+
+    .room-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .room-tab-btn {
+      background: var(--navy-card);
+      color: var(--text-body);
+      border: 1px solid var(--border-navy);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .room-tab-btn.active {
+      background: var(--gold);
+      color: var(--navy-deep);
+      border-color: var(--gold);
+      font-weight: 800;
+    }
+
+    .room-pane {
+      display: none;
+    }
+
+    .room-pane.active {
+      display: block;
+    }
+
+    .specialist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .specialist-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border-navy);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .internal-table-wrap {
+      overflow-x: auto;
+    }
+
+    .internal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    .internal-table th,
+    .internal-table td {
+      border: 1px solid var(--border-navy);
+      padding: 9px 10px;
+      text-align: left;
+    }
+
+    .internal-table th {
+      background: var(--navy-input);
+      color: var(--gold-light);
+    }
+
+    /* ================= STUDIO 16:9 CANVAS ================= */
+    .studio-canvas-shell {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #050D1A;
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+    }
+
+    #studioCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ================= A4 OFFICIAL PREVIEW & PRINT ================= */
+    .a4-preview-paper {
+      background: #FFFFFF;
+      color: #000000;
+      font-family: "Times New Roman", Times, serif;
+      padding: 28px 32px;
+      border: 1px solid #000000;
+      border-radius: 4px;
+      line-height: 1.5;
+      font-size: 11.5pt;
+    }
+
+    .a4-preview-paper table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 10.5pt;
+    }
+
+    .a4-preview-paper th,
+    .a4-preview-paper td {
+      border: 1px solid #000000;
+      padding: 6px 8px;
+      color: #000000;
+      background: #FFFFFF;
+    }
+
+    .a4-preview-paper th {
+      font-weight: bold;
+      text-align: center;
+    }
+
+    #a4PrintSheet {
+      display: none;
+    }
+
+    /* ================= TOAST NOTIFICATION ================= */
+    .toast-msg {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: #050E1B;
+      color: var(--text-white);
+      border: 1.5px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-navy);
+      padding: 22px 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: #050E1B;
+    }
+
+    /* ================= STRICT A4 BLACK & WHITE PRINT MODE ================= */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 18mm 16mm;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-family: "Times New Roman", Times, serif !important;
+        font-size: 11.5pt !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      #a4PrintSheet {
+        display: block !important;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-family: "Times New Roman", Times, serif !important;
+        width: 100% !important;
+      }
+
+      #a4PrintSheet * {
+        color: #000000 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+
+      #a4PrintSheet table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        margin: 10pt 0 !important;
+      }
+
+      #a4PrintSheet th,
+      #a4PrintSheet td {
+        border: 1pt solid #000000 !important;
+        padding: 5pt 7pt !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#F59E0B" stroke-width="2" fill="#071324"/>
+            <path d="M10 8.5V19.5M10 14L18 8.5M12.5 12.3L18.5 19.5" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">KANTOR VIRTUAL <span>KARSAGON</span></div>
+          <div class="brand-subtitle">Sistem Terpadu Karsagon DATA Carestimase V31</div>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#ruangTamu" class="nav-btn">Ruang Tamu (4 Loket)</a>
+        <a href="#portalPelanggan" class="nav-btn gold">Portal Review &amp; VA (<span id="navOrderCount">1</span>)</a>
+        <button type="button" class="nav-btn" onclick="bukaModalPin()">Ruang Internal</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main-container no-print">
+
+    <!-- HERO & ARA ASSISTANT -->
+    <section class="hero-banner">
+      <div>
+        <div class="badge-pill">&#9679; PELAYANAN TERPADU STANDAR V31 &bull; 24 JAM</div>
+        <h1 class="hero-heading">Meja Perencanaan, Material &amp; Pelaksanaan Konstruksi <span>Satu Pintu</span></h1>
+        <p class="hero-desc">
+          Selamat datang di <strong>Kantor Virtual Karsagon</strong>. Pilih loket layanan sesuai kebutuhan bangunan Anda—mulai dari dokumen Gambar Kerja &amp; Rincian Belanja 4 Tahap, pengadaan material Jabodetabek, pembangunan fisik terukur, hingga konten edukasi teknik sipil.
+        </p>
+        <div class="trust-row">
+          <span class="trust-item">&#10004; Rincian 4 Tahap: Persiapan, Instalasi, Finishing &amp; Checklist QC</span>
+          <span class="trust-item">&#10004; Virtual Account Unik Atas Nama Pemesan</span>
+          <span class="trust-item">&#10004; Garansi Retensi Pemeliharaan 6 Bulan</span>
+        </div>
+      </div>
+
+      <div class="ara-card">
+        <div class="ara-header">
+          <div class="ara-identity">
+            <div class="ara-avatar">ARA</div>
+            <div>
+              <div style="font-size:0.88rem; font-weight:800; color:var(--gold-light);">Pemandu Layanan ARA</div>
+              <div style="font-size:0.74rem; color:var(--text-muted);">Asisten Suara Teknis Interaktif</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btnSuaraAra" onclick="putarSapaanAra()">&#9654; Sapaan Suara</button>
+        </div>
+        <div class="ara-text" id="teksPemanduAra">
+          "Silakan pilih salah satu dari 4 Loket di bawah. Setiap pemesanan langsung menerbitkan Nomor Virtual Account resmi atas nama Anda dan dapat langsung ditinjau pada Portal Review Dokumen V31."
+        </div>
+        <div style="font-size:0.75rem; color:var(--text-muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+          <span>Prinsipal: <strong style="color:var(--text-white);">Jubel Parningotan Silalahi</strong></span>
+          <span>WA Resmi: <strong style="color:var(--gold-light);">0819 9480 6218</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RUANG TAMU & 4 LOKET INTERAKTIF ================= -->
+    <section id="ruangTamu" class="section-block">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Ruang Tamu &mdash; <span>4 Loket Layanan Karsagon V31</span></h2>
+          <p class="section-sub">Klik loket sesuai kebutuhan Anda untuk menghitung biaya secara transparan dan menerbitkan Nomor Virtual Account unik.</p>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="loket-grid-tabs" role="tablist">
+          <button type="button" class="loket-tab active" id="tabBtn-loket1" onclick="pilihLoket('loket1')">
+            <span class="loket-num">Loket 1</span>
+            <span class="loket-name">Estimasi &amp; Gambar Kerja V31</span>
+            <span class="loket-caption">Rincian belanja 4 tahap, HOK tukang, Gambar Kerja 2D &amp; SPK.</span>
+          </button>
+          <button type="button" class="loket-tab" id="tabBtn-loket2" onclick="pilihLoket('loket2')">
+            <span class="loket-num">Loket 2</span>
+            <span class="loket-name">Material Jabodetabek</span>
+            <span class="loket-caption">Besi/Atap/Beton (Wajib VA) &amp; Kayu Kaso/Triplek (Bisa COD).</span>
+          </button>
+          <button type="button" class="loket-tab" id="tabBtn-loket3" onclick="pilihLoket('loket3')">
+            <span class="loket-num">Loket 3</span>
+            <span class="loket-name">Pembangunan &amp; Renovasi</span>
+            <span class="loket-caption">Pelaksanaan fisik terkendali QC ketat (Radius maks. 20 km).</span>
+          </button>
+          <button type="button" class="loket-tab" id="tabBtn-loket4" onclick="pilihLoket('loket4')">
+            <span class="loket-num">Loket 4</span>
+            <span class="loket-name">Konten Teknik Sipil</span>
+            <span class="loket-caption">Visualisasi gambar DED berwarna &amp; edukasi metode lapangan.</span>
+          </button>
+        </div>
+
+        <!-- LOKET 1: ESTIMASI & GAMBAR KERJA V31 -->
+        <div class="loket-pane active" id="pane-loket1">
+          <div class="split-2">
+            <form id="formLoket1" onsubmit="buatPesananLoket1(event)">
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="l1Nama">Nama Lengkap Pemesan *</label>
+                  <input type="text" id="l1Nama" required placeholder="Contoh: Bapak Hendra Wijaya" oninput="hitungLoket1()" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="l1WA">Nomor WhatsApp Aktif *</label>
+                  <input type="text" id="l1WA" required placeholder="0812xxxxxxxx" oninput="hitungLoket1()" />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="l1Jenis">Mau Bangun atau Renovasi? *</label>
+                  <select id="l1Jenis" onchange="hitungLoket1()">
+                    <option value="Bangun Rumah Tinggal Baru">Bangun Rumah Tinggal Baru</option>
+                    <option value="Renovasi Rumah Terukur">Renovasi Rumah Terukur</option>
+                    <option value="Bangun Ruko / Ruang Usaha">Bangun Ruko / Ruang Usaha</option>
+                    <option value="Bangun Vila / Rumah Kos">Bangun Vila / Rumah Kos</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="l1Paket">Pilihan Paket Dokumen V31 *</label>
+                  <select id="l1Paket" onchange="hitungLoket1()">
+                    <option value="LENGKAP">Paket Lengkap: Estimasi 4 Tahap + Gambar Kerja 2D + SPK (Rp 35.000/m²)</option>
+                    <option value="ESTIMASI">Paket Rincian Belanja Bahan &amp; Ongkos Tukang V31 (Rp 20.000/m²)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="l1Luas">Luas Bangunan Total (m&sup2;) *</label>
+                  <input type="number" id="l1Luas" min="18" max="5000" value="90" required oninput="hitungLoket1()" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="l1Lantai">Jumlah Lantai &amp; Kondisi Tanah *</label>
+                  <select id="l1Lantai" onchange="hitungLoket1()">
+                    <option value="1">1 Lantai — Tanah Rata Siap Bangun</option>
+                    <option value="1.15">2 Lantai — Tanah Rata Perkotaan</option>
+                    <option value="1.25">2 Lantai — Lahan Miring / Pesisir</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="l1Catatan">Catatan Lokasi &amp; Kebutuhan Ruang</label>
+                <textarea id="l1Catatan" placeholder="Contoh: Lebar ke samping 7.5 m, panjang ke belakang 12 m, 3 kamar tidur..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-gold btn-full">Terbitkan Invoice &amp; Nomor Virtual Account Loket 1</button>
+            </form>
+
+            <div class="calc-card">
+              <div class="calc-title">Ringkasan Perhitungan Tarif Loket 1 (Standar V31)</div>
+              <p style="font-size:0.81rem; color:var(--text-body);">
+                Dihitung murni berdasarkan volume bersih lapangan, toleransi sisa potongan nyata, dan produktivitas harian tukang (tanpa hitungan borongan 1 Lot gelondongan).
+              </p>
+              <div class="price-highlight" id="l1TotalTampil">Rp 3.150.000</div>
+              <div style="font-size:0.79rem; color:var(--text-muted); margin-bottom:12px;" id="l1RincianTampil">
+                Luas 90 m² &times; Rp 35.000/m² (Faktor 1.00)
+              </div>
+              <div class="rule-banner amber">
+                <strong>Output Dokumen V31:</strong><br />
+                1. Rincian Belanja 4 Tahap (Persiapan, Instalasi, Finishing, Checklist QC)<br />
+                2. Gambar Kerja 2D Terukur &amp; Jadwal HOK Tukang<br />
+                3. Draf Perjanjian Kerja SPK + Retensi 6 Bulan
+              </div>
+              <div style="font-size:0.78rem; color:var(--text-body);">
+                Metode Pembayaran: <strong style="color:var(--gold-light);">Virtual Account Unik Atas Nama Pemesan</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LOKET 2: MATERIAL JABODETABEK -->
+        <div class="loket-pane" id="pane-loket2">
+          <div class="split-2">
+            <form id="formLoket2" onsubmit="buatPesananLoket2(event)">
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="l2Nama">Nama Lengkap Penerima / Pemesan *</label>
+                  <input type="text" id="l2Nama" required placeholder="Contoh: Bapak Rudi Hartono" oninput="hitungLoket2()" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="l2WA">Nomor WhatsApp Lokasi Proyek *</label>
+                  <input type="text" id="l2WA" required placeholder="0813xxxxxxxx" oninput="hitungLoket2()" />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="l2Area">Wilayah Pengiriman Jabodetabek *</label>
+                  <select id="l2Area" onchange="hitungLoket2()">
+                    <option value="Tangerang Selatan">Tangerang Selatan (BSD / Bintaro / Ciputat / Pamulang)</option>
+                    <option value="Jakarta Selatan">Jakarta Selatan</option>
+                    <option value="Jakarta Barat">Jakarta Barat</option>
+                    <option value="Jakarta Utara">Jakarta Utara</option>
+                    <option value="Jakarta Timur & Pusat">Jakarta Timur &amp; Pusat</option>
+                    <option value="Depok / Bekasi / Bogor">Depok / Bekasi / Bogor / Kab. Tangerang</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="l2Material">Pilih Jenis Material Proyek *</label>
+                  <select id="l2Material" onchange="perbaruiAturanLoket2()">
+                    <option value="BESI">Besi Beton SNI Ulir D13 (Rp 118.000 / batang 12m)</option>
+                    <option value="ATAP">Paket Baja Ringan C75 + Atap Spandek Pasir (Rp 165.000 / m²)</option>
+                    <option value="BETON">Beton Ready-Mix Mutu K-250 / ~22 MPa (Rp 940.000 / m³)</option>
+                    <option value="KASO">Kayu Kaso Bekisting 4x6 Kelas Kuat (Rp 145.000 / ikat)</option>
+                    <option value="TRIPLEK">Triplek / Multipleks Bekisting 9mm (Rp 128.000 / lembar)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="l2Qty">Jumlah Pesanan (<span id="l2SatuanLabel">Batang</span>) *</label>
+                  <input type="number" id="l2Qty" min="5" max="2000" value="50" required oninput="hitungLoket2()" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="l2Metode">Metode Pembayaran *</label>
+                  <select id="l2Metode" onchange="hitungLoket2()">
+                    <option value="VA">Bayar di Depan — Virtual Account Resmi Karsagon</option>
+                    <option value="COD" id="optLoket2COD" disabled>COD — Bayar Saat Armada Tiba (Terkunci untuk Material Ini)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="l2RuleNotice" class="rule-banner amber">
+                <strong>Penguncian Otomatis Virtual Account:</strong> Material Besi Beton, Atap, dan Beton Ready-Mix wajib lunas di depan melalui Virtual Account sebelum jadwal muat pabrik/batching plant diterbitkan.
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="l2Alamat">Alamat Lengkap Bongkar Material &amp; Lebar Akses Jalan *</label>
+                <textarea id="l2Alamat" required placeholder="Contoh: Jl. Merpati Raya No. 14, Ciputat, Tangsel (Akses masuk truk engkel 4 meter)..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-gold btn-full">Terbitkan Pesanan Material &amp; Dokumen Pembayaran</button>
+            </form>
+
+            <div class="calc-card">
+              <div class="calc-title">Rincian Tagihan Pengadaan Material Jabodetabek</div>
+              <div class="price-highlight" id="l2TotalTampil">Rp 6.150.000</div>
+              <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;" id="l2RincianTampil">
+                50 Batang &times; Rp 118.000 + Ongkos Armada Rp 250.000
+              </div>
+              <div class="rule-banner green">
+                <strong>Aturan Baku Loket Material V31:</strong><br />
+                &bull; <strong>Besi, Atap &amp; Beton:</strong> Otomatis terkunci ke <em>Virtual Account (Bayar di Depan)</em>.<br />
+                &bull; <strong>Kayu Kaso &amp; Triplek:</strong> Tersedia pilihan <em>Virtual Account</em> maupun <em>COD di Lokasi</em>.
+              </div>
+              <div style="font-size:0.79rem; color:var(--text-body);" id="l2StatusMetodeTampil">
+                Status Skema Aktif: <strong style="color:var(--gold-light);">Wajib Virtual Account (Bayar di Depan)</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LOKET 3: PEMBANGUNAN & RENOVASI (RADIUS MAKS 20 KM) -->
+        <div class="loket-pane" id="pane-loket3">
+          <div class="split-2">
+            <form id="formLoket3" onsubmit="buatPesananLoket3(event)">
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="l3Nama">Nama Pemilik Bangunan / Instansi *</label>
+                  <input type="text" id="l3Nama" required placeholder="Contoh: Ibu Kartika Sari" oninput="cekRadiusLoket3()" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="l3WA">Nomor WhatsApp Aktif *</label>
+                  <input type="text" id="l3WA" required placeholder="0819xxxxxxxx" oninput="cekRadiusLoket3()" />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="l3Basis">Titik Basis Operasional Terdekat *</label>
+                  <select id="l3Basis" onchange="cekRadiusLoket3()">
+                    <option value="Tangerang Selatan (Jabodetabek)">Tangerang Selatan (Jabodetabek)</option>
+                    <option value="Badung Selatan (Jimbaran / Ungasan, Bali)">Badung Selatan (Jimbaran / Ungasan, Bali)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="l3Jarak">Jarak Lokasi Proyek dari Basis (km) *</label>
+                  <input type="number" id="l3Jarak" min="1" max="100" value="12" required oninput="cekRadiusLoket3()" />
+                </div>
+              </div>
+
+              <div id="l3RadiusAlert" class="rule-banner green">
+                <strong>Radius Terverifikasi (12 km &le; 20 km):</strong> Lokasi berada dalam jangkauan pengawasan QC harian langsung. Survei teknis &amp; pelaksanaan SPK dapat diproses.
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="l3Lingkup">Lingkup Pekerjaan Fisik *</label>
+                  <select id="l3Lingkup" onchange="cekRadiusLoket3()">
+                    <option value="PEMBANGUNAN">Pembangunan Rumah / Ruko / Vila Baru</option>
+                    <option value="RENOVASI">Renovasi Menyeluruh &amp; Penguatan Struktur</option>
+                    <option value="ATAP_WP">Atap &amp; Waterproofing (Uji Rendam 2x24 Jam)</option>
+                    <option value="ALUMINIUM">Kusen Aluminium, Kaca &amp; Interior Terukur</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="l3Luas">Perkiraan Luas Area Kerja (m&sup2;) *</label>
+                  <input type="number" id="l3Luas" min="15" max="2000" value="85" required oninput="cekRadiusLoket3()" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="l3LokasiDetail">Alamat Lokasi Proyek &amp; Target Waktu Mulai *</label>
+                <textarea id="l3LokasiDetail" required placeholder="Contoh: Cluster Bintaro Sektor 9, target mulai bulan depan dengan sistem SPK tertulis..."></textarea>
+              </div>
+
+              <button type="submit" id="btnSubmitLoket3" class="btn btn-gold btn-full">Jadwalkan Survei Teknis &amp; Terbitkan VA Komitmen Pra-SPK</button>
+              <button type="button" id="btnPindahLoket1" class="btn btn-outline btn-full" style="display:none; margin-top:8px;" onclick="pilihLoket('loket1')">
+                Beralih ke Loket 1 (Pesan Paket Gambar Kerja &amp; Estimasi Mandiri) &rarr;
+              </button>
+            </form>
+
+            <div class="calc-card">
+              <div class="calc-title">Standar Pelaksanaan Fisik &amp; Pengunci Radius 20 km</div>
+              <p style="font-size:0.81rem; color:var(--text-body);">
+                Biaya Survei Pengukuran Lapangan, Audit Struktur Awal &amp; Penyusunan Pra-SPK (dipotong 100% apabila lanjut kontrak fisik):
+              </p>
+              <div class="price-highlight" id="l3TotalTampil">Rp 1.500.000</div>
+              <div style="font-size:0.79rem; color:var(--text-muted); margin-bottom:12px;" id="l3RincianTampil">
+                Radius 12 km (Dalam Batas Maksimal 20 km) &bull; Luas 85 m²
+              </div>
+              <div class="rule-banner amber">
+                <strong>Jaminan Mutu Konstruksi Karsagon:</strong><br />
+                &bull; Batas radius ketat <strong>maksimal 20 km</strong> agar kontrol bekisting, pembesian, curing beton, dan uji rendam 2&times;24 jam terpantau langsung.<br />
+                &bull; Pembayaran bertahap sesuai bobot fisik + <strong>Retensi Pemeliharaan 6 Bulan</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LOKET 4: KONTEN SIPIL -->
+        <div class="loket-pane" id="pane-loket4">
+          <div class="split-2">
+            <form id="formLoket4" onsubmit="buatPesananLoket4(event)">
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="l4Nama">Nama Pemesan / Perusahaan / Kreator *</label>
+                  <input type="text" id="l4Nama" required placeholder="Contoh: Studio Arsitek Nusantara" oninput="hitungLoket4()" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="l4WA">Nomor WhatsApp Aktif *</label>
+                  <input type="text" id="l4WA" required placeholder="0817xxxxxxxx" oninput="hitungLoket4()" />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="l4Paket">Jenis Produk Konten Teknik Sipil *</label>
+                  <select id="l4Paket" onchange="hitungLoket4()">
+                    <option value="DED_WARNA">Konversi Gambar Kerja DED Hitam-Putih ke Visual Berwarna 9:16 / 16:9 (Rp 450.000 / paket)</option>
+                    <option value="MODUL_QC">Seri Slide Edukasi Metode Kerja Lapangan, QC Meteran &amp; HSE (Rp 650.000 / seri)</option>
+                    <option value="VIDEO_BOQ">Produksi Naskah &amp; Visual Bedah Blueprint vs Audit BOQ Dwibahasa (Rp 950.000 / episode)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="l4Jumlah">Jumlah Paket / Episode *</label>
+                  <input type="number" id="l4Jumlah" min="1" max="50" value="2" required oninput="hitungLoket4()" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="l4Topik">Fokus Topik Rekayasa Sipil &amp; Rasio Layar *</label>
+                <textarea id="l4Topik" required placeholder="Contoh: Urutan pengecoran kolom sebelum balok, perancah kayu 6x12 jarak 80 cm, narasi Bahasa Inggris dengan takarir Bahasa Indonesia..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-gold btn-full">Terbitkan Invoice &amp; Nomor Virtual Account Konten Sipil</button>
+            </form>
+
+            <div class="calc-card">
+              <div class="calc-title">Ringkasan Pemesanan Konten Edukasi Teknik Sipil</div>
+              <div class="price-highlight" id="l4TotalTampil">Rp 900.000</div>
+              <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;" id="l4RincianTampil">
+                2 Paket &times; Rp 450.000 (Standar Akurasi Lapangan V31)
+              </div>
+              <div class="rule-banner amber">
+                <strong>Standar Konten Sipil Karsagon:</strong><br />
+                &bull; Urutan kerja logis sesuai tahapan konstruksi nyata.<br />
+                &bull; Visualisasi standar pemeriksaan ukuran (QC) &amp; keselamatan kerja (APD lengkap).<br />
+                &bull; Mendukung narasi Bahasa Inggris internasional + takarir Bahasa Indonesia.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PORTAL PELANGGAN: REVIEW V31 & PEMBAYARAN VA ================= -->
+    <section id="portalPelanggan" class="section-block">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Portal Pelanggan &mdash; <span>Review Dokumen V31 &amp; Pelunasan Virtual Account</span></h2>
+          <p class="section-sub">Pratinjau dokumen dilindungi tanda air dan pengunci salin/unduh otomatis hingga pembayaran Virtual Account terkonfirmasi.</p>
+        </div>
+        <div style="min-width:270px;">
+          <label class="field-label" for="pilihPesananPortal" style="margin-bottom:4px;">Pilih Nomor Pesanan Aktif:</label>
+          <select id="pilihPesananPortal" onchange="gantiPesananAktif(this.value)"></select>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="split-2">
+          <!-- KARTU INVOICE & VA -->
+          <div class="calc-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+              <span style="font-size:0.8rem; font-weight:800; color:var(--text-muted);" id="pKodeInvoice">INV-V31-2026-001</span>
+              <span class="status-badge unpaid" id="pBadgeStatus">MENUNGGU PELUNASAN VA</span>
+            </div>
+
+            <div style="font-size:1.05rem; font-weight:800; color:var(--text-white);" id="pJudulPesanan">
+              Paket Lengkap Estimasi 4 Tahap &amp; Gambar Kerja V31
+            </div>
+            <div style="font-size:0.83rem; color:var(--text-body); margin-top:4px;" id="pPemesanInfo">
+              Pemesan: Bapak Dharma Putra &bull; Loket 1
+            </div>
+
+            <div class="va-box">
+              <div style="font-size:0.74rem; text-transform:uppercase; font-weight:800; color:var(--text-muted);" id="pLabelRekening">
+                Virtual Account Resmi Karsagon (Bank Mandiri / BCA / BNI VA)
+              </div>
+              <div class="va-number" id="pNomorVA">8868 0901 4421 001</div>
+              <div style="font-size:0.8rem; color:var(--text-white); font-weight:700;" id="pNamaRekeningVA">
+                a.n. VA KARSAGON - BAPAK DHARMA PUTRA
+              </div>
+              <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="salinNomorVA()">Salin Nomor VA</button>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin:14px 0;">
+              <span style="font-size:0.84rem; color:var(--text-muted);">Total Tagihan Resmi:</span>
+              <span style="font-size:1.4rem; font-weight:900; color:var(--gold-light);" id="pTotalTagihan">Rp 3.150.000</span>
+            </div>
+
+            <button type="button" id="btnSimulasiBayarVA" class="btn btn-gold btn-full" onclick="konfirmasiBayarVASekarang()">
+              Konfirmasi / Simulasi Bayar VA Sekarang
+            </button>
+
+            <div style="margin-top:12px;">
+              <button type="button" id="btnUnduhCetakV31" class="btn btn-green btn-full" disabled onclick="cetakDokumenPelangganA4()">
+                &#128274; Terkunci — Lunasi VA untuk Unduh / Cetak A4
+              </button>
+              <button type="button" id="btnSimpanHtmlA4" class="btn btn-outline btn-full" style="margin-top:8px; display:none;" onclick="unduhBerkasDokumenPelangganA4()">
+                Simpan Salinan Berkas Resmi V31 (.html Siap Cetak A4)
+              </button>
+            </div>
+          </div>
+
+          <!-- LAYAR PRATINJAU BER-TANDA AIR -->
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+              <span style="font-size:0.83rem; font-weight:800; color:var(--gold-light);">Layar Pratinjau Dokumen Karsagon DATA Carestimase V31</span>
+              <span style="font-size:0.75rem; color:var(--text-muted);" id="pProteksiInfo">Proteksi Anti-Salin &amp; Tanda Air Aktif</span>
+            </div>
+
+            <div id="kotakPratinjauV31" class="preview-vault locked-copy">
+              <div id="lapisanWatermark" class="watermark-layer" aria-hidden="true"></div>
+              <div id="isiDokumenPratinjauV31" style="position:relative; z-index:5;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3 RUANGAN KHUSUS INTERNAL (TERKUNCI PIN 1234) ================= -->
+    <section id="areaInternalKantor" class="internal-wrapper">
+      <div class="section-head">
+        <div>
+          <div class="badge-pill">&#128275; AKSES INTERNAL TEROTORISASI (PIN TERVERIFIKASI)</div>
+          <h2 class="section-title">Ruang Kendali Internal &mdash; <span>Kantor Virtual Karsagon V31</span></h2>
+          <p class="section-sub">Tiga ruangan khusus operasional internal: Ruang Kerja 4 Agen Spesialis, Ruang Studio Karsagon 16:9, dan Ruang Pimpinan A4.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="kunciRuangInternal()">&#128274; Kunci Kembali Ruang Internal</button>
+      </div>
+
+      <div class="panel-box">
+        <div class="room-tabs">
+          <button type="button" class="room-tab-btn active" id="roomBtn-kerja" onclick="bukaRuangInternal('kerja')">
+            1. Ruang Kerja (4 Agen Spesialis)
+          </button>
+          <button type="button" class="room-tab-btn" id="roomBtn-studio" onclick="bukaRuangInternal('studio')">
+            2. Ruang Studio Karsagon (16:9 &bull; Maks 150s)
+          </button>
+          <button type="button" class="room-tab-btn" id="roomBtn-pimpinan" onclick="bukaRuangInternal('pimpinan')">
+            3. Ruang Pimpinan (Termin + Retensi 6 Bulan &amp; Cetak A4)
+          </button>
+        </div>
+
+        <!-- RUANG 1: RUANG KERJA (4 AGEN SPESIALIS) -->
+        <div class="room-pane active" id="roomPane-kerja">
+          <div class="specialist-grid" id="gridEmpatSpesialis"></div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <h3 style="font-size:1rem; font-weight:800; color:var(--gold-light);">Meja Antrean Pesanan Masuk Keempat Loket (Real-Time)</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="eksporCadanganJSON()">Ekspor Cadangan Drive (.json)</button>
+            </div>
+          </div>
+
+          <div class="internal-table-wrap">
+            <table class="internal-table">
+              <thead>
+                <tr>
+                  <th>Kode Invoice</th>
+                  <th>Loket</th>
+                  <th>Pemesan &amp; Kontak</th>
+                  <th>Nomor VA / Skema</th>
+                  <th>Nilai (Rp)</th>
+                  <th>Status</th>
+                  <th>Tindakan Staf</th>
+                </tr>
+              </thead>
+              <tbody id="tabelAntreanInternal"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- RUANG 2: RUANG STUDIO KARSAGON -->
+        <div class="room-pane" id="roomPane-studio">
+          <div class="split-2">
+            <div>
+              <div class="field-group">
+                <label class="field-label" for="stTopik">Pilih Modul Visualisasi Teknis 16:9</label>
+                <select id="stTopik" onchange="muatPresetStudio()">
+                  <option value="FASE1">Modul 1: Structural Blueprint vs 4-Stage BOQ Volume Audit</option>
+                  <option value="FASE2">Modul 2: Column Curing &amp; Beam Formwork Shoring (6x12 cm @ 80 cm)</option>
+                  <option value="FASE3">Modul 3: Roof Slab Waterproofing 2x24 Hours Ponding QC Test</option>
+                </select>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="stKarakter">Pilih Karakter Suara Dwibahasa (3 Karakter)</label>
+                  <select id="stKarakter" onchange="gambarKanvasStudio()">
+                    <option value="ENG_LEAD">Karakter 1: Lead Site Engineer (Pria 33–44 Thn | EN Main + ID Sub)</option>
+                    <option value="ARA_DUAL">Karakter 2: Pemandu Teknis ARA (Interaktif Dwibahasa ID &amp; EN)</option>
+                    <option value="PRINCIPAL_QC">Karakter 3: Prinsipal Komando QC &amp; BOQ (Dwibahasa Teknis)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="stDurasi">Durasi Tayang (Terkunci Maks. 150 Detik)</label>
+                  <input type="number" id="stDurasi" min="10" max="150" value="55" oninput="kunciDurasiStudio()" />
+                </div>
+              </div>
+
+              <div id="stInfoDurasi" class="rule-banner green" style="margin-top:0;">
+                &#128274; <strong>Pengunci Durasi Studio V31 Aktif:</strong> Durasi saat ini <strong>55 detik</strong> (Batas atas terkunci ketat pada maksimal <strong>150 detik</strong>).
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="stNarasiEN">Naskah Narasi Utama (English International)</label>
+                <textarea id="stNarasiEN" oninput="gambarKanvasStudio()">Before starting construction, audit every cubic meter across four realistic site stages: preparation, installation, finishing, and quality checklist—never lump architectural works into a blind lump-sum lot.</textarea>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="stTakarirID">Takarir / Subtitle Layar Bawah (Bahasa Indonesia)</label>
+                <textarea id="stTakarirID" oninput="gambarKanvasStudio()">Sebelum membangun, audit setiap volume pada 4 tahap lapangan nyata: persiapan, instalasi, finishing, dan checklist QC—tanpa menggumpalkan pekerjaan ke dalam 1 Lot borongan buta.</textarea>
+              </div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-gold" onclick="putarPratinjauStudio()">&#9654; Putar Pratinjau Kanvas &amp; Suara</button>
+                <button type="button" class="btn btn-outline" onclick="hentikanPratinjauStudio()">&#9632; Hentikan</button>
+                <button type="button" class="btn btn-outline" onclick="unduhPaketStudioJSON()">Simpan Naskah Studio (.json)</button>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span style="font-size:0.83rem; font-weight:800; color:var(--gold-light);">Kanvas Pratinjau FHD 16:9 — Karsagon Studio Mandiri</span>
+                <span style="font-size:0.76rem; color:var(--text-muted);" id="stTimerBadge">00:00 / 00:55</span>
+              </div>
+              <div class="studio-canvas-shell">
+                <canvas id="studioCanvas" width="960" height="540"></canvas>
+              </div>
+              <div style="font-size:0.76rem; color:var(--text-muted); margin-top:8px;">
+                Rasio terkunci <strong>16:9</strong> &bull; Penutup menyertakan identitas resmi <em>Karsagon DATA Carestimase</em> &amp; tautan GitHub Pages resmi.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RUANG 3: RUANG PIMPINAN (TERMIN + RETENSI 6 BULAN & CETAK A4 HITAM-PUTIH) -->
+        <div class="room-pane" id="roomPane-pimpinan">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:20px;" id="rekapEksekutifPimpinan"></div>
+
+          <div class="split-2">
+            <div>
+              <h3 style="font-size:1rem; font-weight:800; color:var(--gold-light); margin-bottom:10px;">
+                Pengaturan Dokumen Resmi SPK, Termin &amp; Retensi 6 Bulan (A4)
+              </h3>
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="pmNomorDok">Nomor Dokumen Resmi</label>
+                  <input type="text" id="pmNomorDok" value="031/SPK-KDC/XII/2026" oninput="perbaruiDokumenPimpinanA4()" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="pmNamaKlien">Nama Pemilik Proyek / Klien</label>
+                  <input type="text" id="pmNamaKlien" value="Bapak Dharma Putra" oninput="perbaruiDokumenPimpinanA4()" />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="pmProyek">Nama &amp; Lokasi Pekerjaan</label>
+                  <input type="text" id="pmProyek" value="Pembangunan Rumah Tinggal 2 Lantai — Tangerang Selatan" oninput="perbaruiDokumenPimpinanA4()" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="pmNilaiKontrak">Nilai Kesepakatan Pekerjaan (Rp)</label>
+                  <input type="number" id="pmNilaiKontrak" min="1000000" step="500000" value="485000000" oninput="perbaruiDokumenPimpinanA4()" />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="pmDurasiHari">Waktu Pelaksanaan (Hari Kalender)</label>
+                  <input type="number" id="pmDurasiHari" min="7" max="730" value="120" oninput="perbaruiDokumenPimpinanA4()" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="pmRetensiBulan">Masa Retensi Pemeliharaan</label>
+                  <input type="text" id="pmRetensiBulan" value="6 (Enam) Bulan / 180 Hari Kalender" readonly />
+                </div>
+              </div>
+
+              <div style="background:var(--navy-card); border:1px solid var(--border-navy); border-radius:var(--radius-sm); padding:14px; margin-bottom:14px;">
+                <div style="font-size:0.82rem; font-weight:800; color:var(--gold-light); margin-bottom:8px;">
+                  Komposisi Termin Pembayaran Bobot Fisik &amp; Retensi (%)
+                </div>
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label class="field-label" for="pmT1">Termin I — Persiapan &amp; Pondasi (%)</label>
+                    <input type="number" id="pmT1" min="5" max="70" value="25" oninput="perbaruiDokumenPimpinanA4()" />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="pmT2">Termin II — Instalasi Struktur &amp; Atap (%)</label>
+                    <input type="number" id="pmT2" min="5" max="70" value="35" oninput="perbaruiDokumenPimpinanA4()" />
+                  </div>
+                </div>
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label class="field-label" for="pmT3">Termin III — Finishing &amp; Checklist QC (%)</label>
+                    <input type="number" id="pmT3" min="5" max="70" value="35" oninput="perbaruiDokumenPimpinanA4()" />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="pmRetensiPersen">Retensi Pemeliharaan 6 Bulan (%)</label>
+                    <input type="number" id="pmRetensiPersen" min="5" max="20" value="5" oninput="perbaruiDokumenPimpinanA4()" />
+                  </div>
+                </div>
+                <div id="pmValidasiTermin" style="font-size:0.79rem; font-weight:700; color:#86EFAC;">
+                  Total Bobot Pembayaran: 100% (Valid &amp; Seimbang)
+                </div>
+              </div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" id="btnCetakA4Pimpinan" class="btn btn-gold" onclick="cetakDokumenPimpinanA4()">
+                  Cetak Dokumen Resmi A4 Hitam-Putih (Times New Roman)
+                </button>
+                <button type="button" class="btn btn-outline" onclick="unduhDokumenPimpinanA4()">
+                  Unduh Berkas A4 Resmi (.html)
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:0.82rem; font-weight:800; color:var(--gold-light); margin-bottom:8px;">
+                Pratinjau Kertas Resmi A4 Hitam-Putih (Font: Times New Roman)
+              </div>
+              <div id="pratinjauKertasPimpinanA4" class="a4-preview-paper"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FLOATING PIN BUTTON ================= -->
+  <button type="button" class="floating-pin-btn no-print" onclick="bukaModalPin()">
+    &#128274; Akses Internal Kantor (PIN)
+  </button>
+
+  <!-- ================= PIN MODAL ================= -->
+  <div id="modalPinInternal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="judulModalPin">
+    <div class="modal-card">
+      <h3 id="judulModalPin" style="font-size:1.1rem; font-weight:800; color:var(--gold-light); margin-bottom:6px;">
+        Otorisasi Ruang Internal Karsagon
+      </h3>
+      <p style="font-size:0.83rem; color:var(--text-body); margin-bottom:14px;">
+        Masukkan PIN internal kantor untuk membuka Ruang Kerja 4 Spesialis, Ruang Studio 16:9, dan Ruang Pimpinan.
+      </p>
+      <form onsubmit="verifikasiPinInternal(event)">
+        <div class="field-group">
+          <label class="field-label" for="inputPinKantor">Kode PIN Internal</label>
+          <input type="password" id="inputPinKantor" maxlength="8" placeholder="Masukkan PIN..." autocomplete="off" required />
+        </div>
+        <div id="pesanErrorPin" style="display:none; color:#FCA5A5; font-size:0.8rem; font-weight:700; margin-bottom:10px;">
+          PIN tidak sesuai. Silakan periksa kembali kode otorisasi internal Anda.
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button type="button" class="btn btn-outline" onclick="tutupModalPin()">Batal</button>
+          <button type="submit" class="btn btn-gold">Buka Ruangan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= DEDICATED A4 PRINT SHEET ================= -->
+  <div id="a4PrintSheet"></div>
+
+  <!-- ================= TOAST ================= -->
+  <div id="toastNotif" class="toast-msg no-print" role="status" aria-live="polite"></div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="no-print">
+    <div>
+      <strong>KARSAGON DATA CARESTIMASE V31</strong> &mdash; Sistem Komputasi Rekayasa Teknik Sipil Terpadu
+    </div>
+    <div style="margin-top:4px;">
+      Prinsipal Pelaksana &amp; Perencana: <strong>Jubel Parningotan Silalahi</strong> &bull; WhatsApp: 0819 9480 6218 &bull;
+      Portal Resmi: <a href="https://harianto23zubel86-cloud.github.io/Karsagonspatia68/" target="_blank" rel="noopener" style="color:var(--gold-light); text-decoration:none;">harianto23zubel86-cloud.github.io/Karsagonspatia68</a>
+    </div>
+  </footer>
+
+  <!-- ================= APPLICATION LOGIC ================= -->
+  <script>
+    const PIN_KANTOR_RESMI = "1234";
+    const STORAGE_KEY_V31 = "karsagon_virtual_office_v31_orders";
+    const PORTAL_RESMI_GITHUB = "https://harianto23zubel86-cloud.github.io/Karsagonspatia68/";
+
+    const KATALOG_MATERIAL_LOKET2 = {
+      BESI: { nama: "Besi Beton SNI Ulir D13 (12m)", harga: 118000, satuan: "Batang", ongkir: 250000, wajibVA: true },
+      ATAP: { nama: "Paket Baja Ringan C75 + Spandek Pasir", harga: 165000, satuan: "m²", ongkir: 300000, wajibVA: true },
+      BETON: { nama: "Beton Ready-Mix Mutu K-250 (~22 MPa)", harga: 940000, satuan: "m³", ongkir: 0, wajibVA: true },
+      KASO: { nama: "Kayu Kaso Bekisting 4x6 Kelas Kuat", harga: 145000, satuan: "Ikat", ongkir: 180000, wajibVA: false },
+      TRIPLEK: { nama: "Triplek / Multipleks Bekisting 9mm", harga: 128000, satuan: "Lembar", ongkir: 180000, wajibVA: false }
+    };
+
+    const PRESET_STUDIO_V31 = {
+      FASE1: {
+        judul: "50-PAGE BLUEPRINT VS. 4-STAGE BOQ VOLUME AUDIT",
+        subJudul: "STAGE 1 PREPARATION • STAGE 2 INSTALLATION • STAGE 3 FINISHING • STAGE 4 QC",
+        en: "Before starting construction, audit every cubic meter across four realistic site stages: preparation, installation, finishing, and quality checklist—never lump architectural works into a blind lump-sum lot.",
+        id: "Sebelum membangun, audit setiap volume pada 4 tahap lapangan nyata: persiapan, instalasi, finishing, dan checklist QC—tanpa menggumpalkan pekerjaan ke dalam 1 Lot borongan buta."
+      },
+      FASE2: {
+        judul: "COLUMN CURING & BEAM FORMWORK SHORING STANDARD",
+        subJudul: "6x12 CM TIMBER SHORING @ 80 CM SPACING • STRICT LEVELING & HSE COMPLIANCE",
+        en: "Cast and cure structural columns properly before installing beam formwork supported by six-by-twelve centimeter timber shoring spaced at eighty centimeters, verified by steel tape QC and full PPE.",
+        id: "Cor dan rawat curing kolom hingga mengeras sebelum memasang bekisting balok dengan perancah kayu 6x12 cm berjarak 80 cm, lengkap pemeriksaan meteran QC dan APD keselamatan."
+      },
+      FASE3: {
+        judul: "ROOF SLAB WATERPROOFING & 2x24H PONDING QC TEST",
+        subJudul: "FLASHING GROOVE DETAIL • DRAINAGE SLOPE • ZERO-LEAK HANDOVER VERIFICATION",
+        en: "Every roof deck and wet area undergoes wall flashing groove cutting, membrane application, and a mandatory forty-eight-hour water ponding inspection before handover approval.",
+        id: "Setiap dak atap dan area basah wajib melalui coakan pelat flashing dinding, pelapisan kedap air, serta uji rendam penuh 2x24 jam sebelum serah terima pekerjaan."
+      }
+    };
+
+    const DATA_EMPAT_SPESIALIS = [
+      {
+        kode: "SP-01",
+        nama: "Spesialis Estimasi & Gambar Kerja V31",
+        loket: "Loket 1",
+        tugas: "Menghitung volume bersih + toleransi waste lapangan, produktivitas HOK nyata, dan membagi rincian biaya ke 4 tahap tanpa satuan 1 Lot."
+      },
+      {
+        kode: "SP-02",
+        nama: "Spesialis Logistik Material Jabodetabek",
+        loket: "Loket 2",
+        tugas: "Mengunci verifikasi Virtual Account di depan untuk Besi, Atap, dan Beton serta mengatur jadwal armada COD untuk Kayu Kaso dan Triplek."
+      },
+      {
+        kode: "SP-03",
+        nama: "Spesialis Konstruksi & QC Radius ≤ 20 km",
+        loket: "Loket 3",
+        tugas: "Menyaring jarak lokasi proyek maksimal 20 km, menjadwalkan survei pengukuran, uji rendam 2x24 jam, dan opname bobot fisik."
+      },
+      {
+        kode: "SP-04",
+        nama: "Spesialis Produksi Konten & Edukasi Sipil",
+        loket: "Loket 4",
+        tugas: "Menyusun konversi gambar DED berwarna dan materi edukasi urutan kerja konstruksi berstandar QC meteran serta keselamatan APD."
+      }
+    ];
+
+    let daftarPesanan = [];
+    let idPesananAktif = "";
+    let statusInternalTerbuka = false;
+    let studioTimerId = null;
+    let studioDetikBerjalan = 0;
+    let studioSedangPutar = false;
+
+    function formatRupiah(angka) {
+      const nilai = Math.round(Number(angka) || 0);
+      return "Rp " + nilai.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function tampilkanToast(pesan) {
+      const el = document.getElementById("toastNotif");
+      if (!el) return;
+      el.textContent = pesan;
+      el.classList.add("show");
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(function () {
+        el.classList.remove("show");
+      }, 3100);
+    }
+
+    function simpanKeLokal() {
+      try {
+        localStorage.setItem(STORAGE_KEY_V31, JSON.stringify(daftarPesanan));
+      } catch (e) {
+        // Aman bila penyimpanan lokal dibatasi peramban
+      }
+    }
+
+    function muatDariLokal() {
+      try {
+        const mentah = localStorage.getItem(STORAGE_KEY_V31);
+        if (mentah) {
+          const parsed = JSON.parse(mentah);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            daftarPesanan = parsed;
+            idPesananAktif = daftarPesanan[0].id;
+            return;
+          }
+        }
+      } catch (e) {
+        // Lanjut ke data contoh awal
+      }
+
+      daftarPesanan = [
+        {
+          id: "INV-V31-2026-001",
+          loket: "Loket 1",
+          kategori: "Estimasi & Gambar Kerja V31",
+          judul: "Paket Lengkap Estimasi 4 Tahap + Gambar Kerja 2D + SPK (Bangun Rumah Tinggal Baru - 90 m²)",
+          namaPemesan: "Bapak Dharma Putra",
+          wa: "081288997711",
+          metode: "VA",
+          nomorVA: "8868 0901 7711 001",
+          namaRekeningVA: "VA KARSAGON - BAPAK DHARMA PUTRA",
+          total: 3150000,
+          luasM2: 90,
+          statusBayar: "BELUM_LUNAS",
+          tanggal: "07 Desember 2026",
+          catatan: "Rumah 1 lantai ukuran kavling 7.5 x 12 m, tanah rata siap bangun.",
+          tahapanV31: buatRincianEmpatTahap(90, 3150000, "Loket 1")
+        }
+      ];
+      idPesananAktif = daftarPesanan[0].id;
+    }
+
+    function buatNomorVAUnik(nama, wa, urutan) {
+      const bersihWA = (wa || "08199480").replace(/\D/g, "");
+      const ekorWA = (bersihWA.slice(-4) || "6831").padStart(4, "0");
+      let kodeNama = 0;
+      const teksNama = (nama || "KARSAGON").toUpperCase();
+      for (let i = 0; i < teksNama.length; i++) {
+        kodeNama = (kodeNama + teksNama.charCodeAt(i) * (i + 3)) % 9000;
+      }
+      const tengah = String(1000 + kodeNama).slice(0, 4);
+      const seri = String(urutan).padStart(3, "0");
+      return "8868 " + tengah + " " + ekorWA + " " + seri;
+    }
+
+    function buatRincianEmpatTahap(luas, nilaiAcuan, loket) {
+      const basisKonstruksi = loket === "Loket 1" || loket === "Loket 3"
+        ? Math.max(luas || 60, 20) * 4250000
+        : nilaiAcuan;
+
+      return [
+        {
+          tahap: "1. Tahap Persiapan",
+          uraian: "Pembersihan lahan, pengukuran siku bouwplank 3-4-5, direksi keet & mobilisasi alat kerja",
+          hok: Math.max(Math.round((luas || 40) * 0.35), 6) + " HOK",
+          nilai: Math.round(basisKonstruksi * 0.12)
+        },
+        {
+          tahap: "2. Tahap Instalasi",
+          uraian: "Galian & pondasi, pembesian SNI, bekisting presisi, pengecoran beton + curing & rangka atap",
+          hok: Math.max(Math.round((luas || 40) * 1.65), 18) + " HOK",
+          nilai: Math.round(basisKonstruksi * 0.48)
+        },
+        {
+          tahap: "3. Tahap Finishing",
+          uraian: "Pasangan dinding, plester-acian, waterproofing uji rendam 2x24 jam, lantai, plafon & kusen",
+          hok: Math.max(Math.round((luas || 40) * 1.35), 14) + " HOK",
+          nilai: Math.round(basisKonstruksi * 0.33)
+        },
+        {
+          tahap: "4. Tahap Checklist (QC & Serah Terima)",
+          uraian: "Inspeksi meteran akhir, uji fungsi jaringan air & listrik, pembersihan akhir & berita acara retensi 6 bulan",
+          hok: Math.max(Math.round((luas || 40) * 0.25), 4) + " HOK",
+          nilai: Math.round(basisKonstruksi * 0.07)
+        }
+      ];
+    }
+
+    /* ================= PEMANDU ARA ================= */
+    function putarSapaanAra() {
+      const teks = "Selamat datang di Kantor Virtual Karsagon Standar V31. Silakan pilih salah satu dari empat loket layanan di Ruang Tamu. Nomor Virtual Account unik akan diterbitkan otomatis atas nama Anda.";
+      const btn = document.getElementById("btnSuaraAra");
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const ucap = new SpeechSynthesisUtterance(teks);
+        ucap.lang = "id-ID";
+        ucap.rate = 0.98;
+        ucap.onend = function () {
+          if (btn) btn.innerHTML = "&#9654; Sapaan Suara";
+        };
+        if (btn) btn.textContent = "Berbicara...";
+        window.speechSynthesis.speak(ucap);
+      } else {
+        tampilkanToast("Pemandu ARA aktif dalam mode teks pada perangkat ini.");
+      }
+    }
+
+    /* ================= NAVIGASI 4 LOKET ================= */
+    function pilihLoket(kodeLoket) {
+      const daftar = ["loket1", "loket2", "loket3", "loket4"];
+      daftar.forEach(function (k) {
+        const tab = document.getElementById("tabBtn-" + k);
+        const pane = document.getElementById("pane-" + k);
+        if (tab) tab.classList.toggle("active", k === kodeLoket);
+        if (pane) pane.classList.toggle("active", k === kodeLoket);
+      });
+
+      const pesanAra = {
+        loket1: "Loket 1 menghitung paket Gambar Kerja 2D & Rincian Belanja 4 Tahap V31 sesuai luas bangunan Anda.",
+        loket2: "Loket 2 melayani material Jabodetabek: Besi, Atap, dan Beton otomatis dikunci ke Virtual Account; Kayu Kaso dan Triplek tersedia opsi COD.",
+        loket3: "Loket 3 khusus pelaksanaan pembangunan & renovasi fisik dalam radius maksimal 20 km agar kendali mutu QC harian terjaga penuh.",
+        loket4: "Loket 4 melayani konversi gambar kerja DED berwarna dan paket konten edukasi metode kerja teknik sipil."
+      };
+      const araBox = document.getElementById("teksPemanduAra");
+      if (araBox && pesanAra[kodeLoket]) {
+        araBox.textContent = '"' + pesanAra[kodeLoket] + '"';
+      }
+    }
+
+    /* ================= PERHITUNGAN & SUBMIT LOKET 1 ================= */
+    function hitungLoket1() {
+      const paket = document.getElementById("l1Paket").value;
+      const luas = Math.max(Number(document.getElementById("l1Luas").value) || 0, 18);
+      const faktor = Number(document.getElementById("l1Lantai").value) || 1;
+      const tarifDasar = paket === "LENGKAP" ? 35000 : 20000;
+      const total = Math.round(luas * tarifDasar * faktor);
+
+      document.getElementById("l1TotalTampil").textContent = formatRupiah(total);
+      document.getElementById("l1RincianTampil").textContent =
+        "Luas " + luas + " m² × " + formatRupiah(tarifDasar) + "/m² (Faktor Kompleksitas " + faktor.toFixed(2) + ")";
+      return { total: total, luas: luas, tarifDasar: tarifDasar, paket: paket };
+    }
+
+    function buatPesananLoket1(ev) {
+      ev.preventDefault();
+      const nama = document.getElementById("l1Nama").value.trim();
+      const wa = document.getElementById("l1WA").value.trim();
+      const jenis = document.getElementById("l1Jenis").value;
+      const catatan = document.getElementById("l1Catatan").value.trim();
+      const hasil = hitungLoket1();
+      const namaPaket = hasil.paket === "LENGKAP"
+        ? "Paket Lengkap Estimasi 4 Tahap + Gambar Kerja 2D + SPK"
+        : "Paket Rincian Belanja Bahan & Ongkos Tukang V31";
+
+      daftarkanPesananBaru({
+        loket: "Loket 1",
+        kategori: "Estimasi & Gambar Kerja V31",
+        judul: namaPaket + " (" + jenis + " - " + hasil.luas + " m²)",
+        namaPemesan: nama,
+        wa: wa,
+        metode: "VA",
+        total: hasil.total,
+        luasM2: hasil.luas,
+        catatan: catatan || (jenis + " seluas " + hasil.luas + " m².")
+      });
+    }
+
+    /* ================= PERHITUNGAN & ATURAN OTOMATIS LOKET 2 ================= */
+    function perbaruiAturanLoket2() {
+      const kodeMat = document.getElementById("l2Material").value;
+      const info = KATALOG_MATERIAL_LOKET2[kodeMat];
+      const selectMetode = document.getElementById("l2Metode");
+      const optCOD = document.getElementById("optLoket2COD");
+      const banner = document.getElementById("l2RuleNotice");
+      const satuanEl = document.getElementById("l2SatuanLabel");
+
+      if (satuanEl) satuanEl.textContent = info.satuan;
+
+      if (info.wajibVA) {
+        selectMetode.value = "VA";
+        optCOD.disabled = true;
+        optCOD.textContent = "COD — Terkunci Otomatis (Wajib VA di Depan untuk Besi/Atap/Beton)";
+        banner.className = "rule-banner amber";
+        banner.innerHTML =
+          "<strong>Penguncian Otomatis Virtual Account:</strong> Material <em>" + info.nama +
+          "</em> wajib dibayar lunas di depan via Virtual Account sebelum penjadwalan muat pabrik/armada.";
+      } else {
+        optCOD.disabled = false;
+        optCOD.textContent = "COD — Bayar di Lokasi Saat Armada Tiba (Tersedia untuk Kayu Kaso & Triplek)";
+        banner.className = "rule-banner green";
+        banner.innerHTML =
+          "<strong>Opsi COD Terbuka:</strong> Untuk <em>" + info.nama +
+          "</em>, Anda bebas memilih pelunasan cepat via <strong>Virtual Account</strong> atau <strong>COD (Bayar Saat Barang Tiba di Proyek)</strong>.";
+      }
+      hitungLoket2();
+    }
+
+    function hitungLoket2() {
+      const kodeMat = document.getElementById("l2Material").value;
+      const info = KATALOG_MATERIAL_LOKET2[kodeMat];
+      const qty = Math.max(Number(document.getElementById("l2Qty").value) || 1, 1);
+      const metode = document.getElementById("l2Metode").value;
+      const subtotal = qty * info.harga;
+      const total = subtotal + info.ongkir;
+
+      document.getElementById("l2TotalTampil").textContent = formatRupiah(total);
+      document.getElementById("l2RincianTampil").textContent =
+        qty + " " + info.satuan + " × " + formatRupiah(info.harga) +
+        (info.ongkir > 0 ? " + Armada Jabodetabek " + formatRupiah(info.ongkir) : " (Termasuk Armada Mixer)");
+
+      const statusEl = document.getElementById("l2StatusMetodeTampil");
+      if (metode === "COD" && !info.wajibVA) {
+        statusEl.innerHTML = 'Status Skema Aktif: <strong style="color:#86EFAC;">COD — Bayar di Lokasi Saat Armada Tiba</strong>';
+      } else {
+        statusEl.innerHTML = 'Status Skema Aktif: <strong style="color:var(--gold-light);">Virtual Account Resmi (Bayar di Depan)</strong>';
+      }
+      return { total: total, qty: qty, info: info, metode: info.wajibVA ? "VA" : metode };
+    }
+
+    function buatPesananLoket2(ev) {
+      ev.preventDefault();
+      const nama = document.getElementById("l2Nama").value.trim();
+      const wa = document.getElementById("l2WA").value.trim();
+      const area = document.getElementById("l2Area").value;
+      const alamat = document.getElementById("l2Alamat").value.trim();
+      const hasil = hitungLoket2();
+
+      daftarkanPesananBaru({
+        loket: "Loket 2",
+        kategori: "Material Konstruksi Jabodetabek",
+        judul: hasil.info.nama + " — " + hasil.qty + " " + hasil.info.satuan + " (" + area + ")",
+        namaPemesan: nama,
+        wa: wa,
+        metode: hasil.metode,
+        total: hasil.total,
+        luasM2: 45,
+        catatan: "Kirim ke " + area + ": " + alamat + " | Skema: " + (hasil.metode === "COD" ? "COD di Lokasi" : "Virtual Account di Depan")
+      });
+    }
+
+    /* ================= VALIDASI RADIUS 20 KM & SUBMIT LOKET 3 ================= */
+    function cekRadiusLoket3() {
+      const jarak = Number(document.getElementById("l3Jarak").value) || 0;
+      const luas = Math.max(Number(document.getElementById("l3Luas").value) || 15, 15);
+      const basis = document.getElementById("l3Basis").value;
+      const alertBox = document.getElementById("l3RadiusAlert");
+      const btnSubmit = document.getElementById("btnSubmitLoket3");
+      const btnPindah = document.getElementById("btnPindahLoket1");
+
+      const biayaSurvei = luas > 150 ? 2250000 : 1500000;
+      document.getElementById("l3TotalTampil").textContent = formatRupiah(biayaSurvei);
+      document.getElementById("l3RincianTampil").textContent =
+        "Jarak " + jarak + " km dari " + basis + " • Luas " + luas + " m²";
+
+      if (jarak > 20 || jarak <= 0) {
+        alertBox.className = "rule-banner red";
+        alertBox.innerHTML =
+          "<strong>Melebihi Batas Radius Maksimal 20 km (" + jarak + " km):</strong> Demi menjaga kualitas pengawasan QC harian dan jaminan retensi 6 bulan, pelaksanaan fisik dikunci maksimal 20 km. Silakan gunakan <strong>Loket 1</strong> untuk memesan Paket Gambar Kerja &amp; Estimasi Mandiri.";
+        btnSubmit.disabled = true;
+        btnPindah.style.display = "inline-flex";
+        return { valid: false, biayaSurvei: biayaSurvei, jarak: jarak, luas: luas, basis: basis };
+      } else {
+        alertBox.className = "rule-banner green";
+        alertBox.innerHTML =
+          "<strong>Radius Terverifikasi (" + jarak + " km &le; 20 km):</strong> Lokasi masuk dalam jangkauan kendali QC lapangan harian dari basis " + basis + ".";
+        btnSubmit.disabled = false;
+        btnPindah.style.display = "none";
+        return { valid: true, biayaSurvei: biayaSurvei, jarak: jarak, luas: luas, basis: basis };
+      }
+    }
+
+    function buatPesananLoket3(ev) {
+      ev.preventDefault();
+      const cek = cekRadiusLoket3();
+      if (!cek.valid) {
+        tampilkanToast("Lokasi melebihi radius 20 km. Silakan gunakan Loket 1 untuk dokumen mandiri.");
+        return;
+      }
+      const nama = document.getElementById("l3Nama").value.trim();
+      const wa = document.getElementById("l3WA").value.trim();
+      const lingkupEl = document.getElementById("l3Lingkup");
+      const lingkupTeks = lingkupEl.options[lingkupEl.selectedIndex].text;
+      const detail = document.getElementById("l3LokasiDetail").value.trim();
+
+      daftarkanPesananBaru({
+        loket: "Loket 3",
+        kategori: "Pembangunan & Renovasi (Radius ≤ 20 km)",
+        judul: "Survei Teknis & Pra-SPK " + lingkupTeks + " (" + cek.luas + " m² • Radius " + cek.jarak + " km)",
+        namaPemesan: nama,
+        wa: wa,
+        metode: "VA",
+        total: cek.biayaSurvei,
+        luasM2: cek.luas,
+        catatan: "Basis " + cek.basis + " (Radius " + cek.jarak + " km): " + detail
+      });
+    }
+
+    /* ================= PERHITUNGAN & SUBMIT LOKET 4 ================= */
+    function hitungLoket4() {
+      const paket = document.getElementById("l4Paket").value;
+      const jumlah = Math.max(Number(document.getElementById("l4Jumlah").value) || 1, 1);
+      const mapHarga = { DED_WARNA: 450000, MODUL_QC: 650000, VIDEO_BOQ: 950000 };
+      const hargaSatuan = mapHarga[paket] || 450000;
+      const total = hargaSatuan * jumlah;
+
+      document.getElementById("l4TotalTampil").textContent = formatRupiah(total);
+      document.getElementById("l4RincianTampil").textContent =
+        jumlah + " Paket × " + formatRupiah(hargaSatuan) + " (Standar Visual Rekayasa Sipil V31)";
+      return { total: total, jumlah: jumlah, hargaSatuan: hargaSatuan, paket: paket };
+    }
+
+    function buatPesananLoket4(ev) {
+      ev.preventDefault();
+      const nama = document.getElementById("l4Nama").value.trim();
+      const wa = document.getElementById("l4WA").value.trim();
+      const topik = document.getElementById("l4Topik").value.trim();
+      const paketEl = document.getElementById("l4Paket");
+      const namaPaket = paketEl.options[paketEl.selectedIndex].text.split(" (Rp")[0];
+      const hasil = hitungLoket4();
+
+      daftarkanPesananBaru({
+        loket: "Loket 4",
+        kategori: "Konten & Edukasi Teknik Sipil",
+        judul: namaPaket + " (" + hasil.jumlah + " Paket)",
+        namaPemesan: nama,
+        wa: wa,
+        metode: "VA",
+        total: hasil.total,
+        luasM2: 30,
+        catatan: topik
+      });
+    }
+
+    /* ================= PENERBITAN INVOICE & VIRTUAL ACCOUNT ================= */
+    function daftarkanPesananBaru(data) {
+      const nomorUrut = daftarPesanan.length + 1;
+      const kodeInvoice = "INV-V31-2026-" + String(nomorUrut).padStart(3, "0");
+      const vaUnik = buatNomorVAUnik(data.namaPemesan, data.wa, nomorUrut);
+      const pesananBaru = {
+        id: kodeInvoice,
+        loket: data.loket,
+        kategori: data.kategori,
+        judul: data.judul,
+        namaPemesan: data.namaPemesan,
+        wa: data.wa,
+        metode: data.metode,
+        nomorVA: vaUnik,
+        namaRekeningVA: "VA KARSAGON - " + data.namaPemesan.toUpperCase(),
+        total: data.total,
+        luasM2: data.luasM2 || 60,
+        statusBayar: "BELUM_LUNAS",
+        tanggal: "07 Desember 2026",
+        catatan: data.catatan,
+        tahapanV31: buatRincianEmpatTahap(data.luasM2 || 60, data.total, data.loket)
+      };
+
+      daftarPesanan.unshift(pesananBaru);
+      idPesananAktif = pesananBaru.id;
+      simpanKeLokal();
+      renderSeluruhPortalDanInternal();
+
+      tampilkanToast("Invoice " + kodeInvoice + " & Nomor VA atas nama " + data.namaPemesan + " berhasil diterbitkan!");
+      const portalEl = document.getElementById("portalPelanggan");
+      if (portalEl) portalEl.scrollIntoView({ behavior: "smooth" });
+    }
+
+    /* ================= PORTAL REVIEW V31 & PROTEKSI WATERMARK ================= */
+    function ambilPesananAktif() {
+      for (let i = 0; i < daftarPesanan.length; i++) {
+        if (daftarPesanan[i].id === idPesananAktif) return daftarPesanan[i];
+      }
+      return daftarPesanan[0] || null;
+    }
+
+    function gantiPesananAktif(idBaru) {
+      idPesananAktif = idBaru;
+      renderPortalPelanggan();
+    }
+
+    function bangunLapisanWatermark() {
+      const layer = document.getElementById("lapisanWatermark");
+      if (!layer) return;
+      let html = "";
+      for (let i = 0; i < 18; i++) {
+        html += '<span class="watermark-text">PRATINJAU REVIEW KARSAGON V31 - BELUM LUNAS</span>';
+      }
+      layer.innerHTML = html;
+    }
+
+    function renderPortalPelanggan() {
+      const navCount = document.getElementById("navOrderCount");
+      if (navCount) navCount.textContent = String(daftarPesanan.length);
+
+      const selectEl = document.getElementById("pilihPesananPortal");
+      if (selectEl) {
+        selectEl.innerHTML = daftarPesanan.map(function (p) {
+          const tanda = p.statusBayar === "LUNAS" ? "[LUNAS]" : "[BELUM LUNAS]";
+          return '<option value="' + p.id + '"' + (p.id === idPesananAktif ? " selected" : "") + ">" +
+            p.id + " — " + p.namaPemesan + " " + tanda + "</option>";
+        }).join("");
+      }
+
+      const p = ambilPesananAktif();
+      if (!p) return;
+
+      const sudahLunas = p.statusBayar === "LUNAS";
+      document.getElementById("pKodeInvoice").textContent = p.id + " • " + p.tanggal;
+      document.getElementById("pJudulPesanan").textContent = p.judul;
+      document.getElementById("pPemesanInfo").textContent =
+        "Pemesan: " + p.namaPemesan + " (" + p.wa + ") • " + p.loket;
+      document.getElementById("pTotalTagihan").textContent = formatRupiah(p.total);
+
+      const labelRek = document.getElementById("pLabelRekening");
+      if (p.metode === "COD") {
+        labelRek.textContent = "Kode Surat Jalan COD (Atau Lunasi Cepat via Virtual Account)";
+      } else {
+        labelRek.textContent = "Virtual Account Resmi Karsagon (Mandiri / BCA / BNI VA)";
+      }
+      document.getElementById("pNomorVA").textContent = p.nomorVA;
+      document.getElementById("pNamaRekeningVA").textContent = "a.n. " + p.namaRekeningVA;
+
+      const badge = document.getElementById("pBadgeStatus");
+      const btnBayar = document.getElementById("btnSimulasiBayarVA");
+      const btnUnduh = document.getElementById("btnUnduhCetakV31");
+      const btnSimpanHtml = document.getElementById("btnSimpanHtmlA4");
+      const kotakPreview = document.getElementById("kotakPratinjauV31");
+      const watermark = document.getElementById("lapisanWatermark");
+      const infoProteksi = document.getElementById("pProteksiInfo");
+
+      if (sudahLunas) {
+        badge.className = "status-badge paid";
+        badge.textContent = "LUNAS — TERVERIFIKASI V31";
+        btnBayar.disabled = true;
+        btnBayar.textContent = "✔ Pembayaran Virtual Account Telah Terverifikasi";
+        btnUnduh.disabled = false;
+        btnUnduh.innerHTML = "&#10004; Unduh / Cetak Dokumen Lengkap V31 (A4)";
+        btnSimpanHtml.style.display = "inline-flex";
+        kotakPreview.classList.remove("locked-copy");
+        watermark.style.display = "none";
+        infoProteksi.textContent = "Tanda Air Dibuka — Dokumen Resmi Siap Cetak A4";
+      } else {
+        badge.className = "status-badge unpaid";
+        badge.textContent = p.metode === "COD" ? "MENUNGGU VERIFIKASI COD / VA" : "MENUNGGU PELUNASAN VA";
+        btnBayar.disabled = false;
+        btnBayar.textContent = "Konfirmasi / Simulasi Bayar VA Sekarang";
+        btnUnduh.disabled = true;
+        btnUnduh.innerHTML = "&#128274; Terkunci — Selesaikan Pembayaran VA Terlebih Dahulu";
+        btnSimpanHtml.style.display = "none";
+        kotakPreview.classList.add("locked-copy");
+        watermark.style.display = "flex";
+        infoProteksi.textContent = "Proteksi Anti-Salin & Tanda Air Aktif";
+      }
+
+      let totalRincian = 0;
+      const barisTahap = p.tahapanV31.map(function (t) {
+        totalRincian += t.nilai;
+        const kelasNominal = sudahLunas ? "num" : "num masked-blur";
+        const teksNominal = sudahLunas ? formatRupiah(t.nilai) : "Rp XX.XXX.XXX";
+        return "<tr>" +
+          "<td><strong>" + t.tahap + "</strong></td>" +
+          "<td>" + t.uraian + "</td>" +
+          "<td style='text-align:center;'>" + t.hok + "</td>" +
+          "<td class='" + kelasNominal + "'>" + teksNominal + "</td>" +
+          "</tr>";
+      }).join("");
+
+      const statusStempel = sudahLunas
+        ? '<span style="color:#15803D; font-weight:800; border:1.5px solid #15803D; padding:2px 8px; border-radius:4px; font-size:0.75rem;">DOKUMEN RESMI LUNAS V31</span>'
+        : '<span style="color:#B45309; font-weight:800; border:1.5px solid #B45309; padding:2px 8px; border-radius:4px; font-size:0.75rem;">PRATINJAU REVIEW — TERKUNCI</span>';
+
+      document.getElementById("isiDokumenPratinjauV31").innerHTML =
+        '<div style="border-bottom:2px solid #0E223D; padding-bottom:10px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">' +
+          '<div>' +
+            '<div style="font-size:0.98rem; font-weight:900; color:#0E223D;">KARSAGON DATA CARESTIMASE V31</div>' +
+            '<div style="font-size:0.76rem; color:#475569;">Sistem Komputasi Rekayasa Teknik Sipil Terpadu &bull; Prinsipal: Jubel Parningotan Silalahi</div>' +
+          '</div>' +
+          statusStempel +
+        '</div>' +
+        '<div style="font-size:0.81rem; color:#1E293B; margin-bottom:10px; display:grid; grid-template-columns:1fr 1fr; gap:6px;">' +
+          '<div><strong>Kode Dokumen:</strong> ' + p.id + '</div>' +
+          '<div><strong>Pemesan:</strong> ' + p.namaPemesan + '</div>' +
+          '<div><strong>Layanan:</strong> ' + p.kategori + '</div>' +
+          '<div><strong>Nomor VA:</strong> ' + p.nomorVA + '</div>' +
+        '</div>' +
+        '<div style="font-size:0.8rem; color:#334155; background:#F1F5F9; padding:8px 10px; border-left:3px solid #0E223D; margin-bottom:10px;">' +
+          '<strong>Lingkup &amp; Catatan Teknis:</strong> ' + p.judul + ' — ' + p.catatan +
+        '</div>' +
+        '<table class="doc-table">' +
+          '<thead><tr><th>Tahap Eksekusi V31</th><th>Uraian Teknis Lapangan (Non-Lot)</th><th>Tenaga (HOK)</th><th>Nilai Rincian</th></tr></thead>' +
+          '<tbody>' + barisTahap + '</tbody>' +
+          '<tfoot><tr>' +
+            '<th colspan="3" style="text-align:right;">Total Acuan Komputasi 4 Tahap:</th>' +
+            '<th style="text-align:right;">' + (sudahLunas ? formatRupiah(totalRincian) : "TERKUNCI VA") + '</th>' +
+          '</tr></tfoot>' +
+        '</table>' +
+        '<div style="margin-top:12px; font-size:0.76rem; color:#475569; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">' +
+          '<span>Tagihan Layanan ' + p.loket + ': <strong>' + formatRupiah(p.total) + '</strong></span>' +
+          '<span>' + (sudahLunas ? "Akses penuh aktif — silakan cetak/unduh A4." : "Lunasi Virtual Account untuk membuka angka rincian & tombol cetak A4.") + '</span>' +
+        '</div>';
+    }
+
+    function salinNomorVA() {
+      const p = ambilPesananAktif();
+      if (!p) return;
+      const teks = p.nomorVA.replace(/\s+/g, "");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(teks).then(function () {
+          tampilkanToast("Nomor Virtual Account " + p.nomorVA + " berhasil disalin.");
+        }).catch(function () {
+          salinFallback(teks);
+        });
+      } else {
+        salinFallback(teks);
+      }
+    }
+
+    function salinFallback(teks) {
+      const area = document.createElement("textarea");
+      area.value = teks;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand("copy");
+        tampilkanToast("Nomor Virtual Account " + teks + " berhasil disalin.");
+      } catch (e) {
+        tampilkanToast("Nomor VA: " + teks);
+      }
+      document.body.removeChild(area);
+    }
+
+    function konfirmasiBayarVASekarang() {
+      const p = ambilPesananAktif();
+      if (!p) return;
+      p.statusBayar = "LUNAS";
+      simpanKeLokal();
+      renderSeluruhPortalDanInternal();
+      tampilkanToast("Pembayaran VA " + p.id + " terverifikasi! Kunci unduh & cetak A4 telah dibuka.");
+    }
+
+    /* ================= PROTEKSI ANTI-SALIN PRATINJAU BELUM LUNAS ================= */
+    document.addEventListener("DOMContentLoaded", function () {
+      const vault = document.getElementById("kotakPratinjauV31");
+      if (vault) {
+        vault.addEventListener("contextmenu", function (e) {
+          const p = ambilPesananAktif();
+          if (p && p.statusBayar !== "LUNAS") {
+            e.preventDefault();
+            tampilkanToast("Pratinjau V31 terkunci sebelum pelunasan Virtual Account.");
+          }
+        });
+        vault.addEventListener("copy", function (e) {
+          const p = ambilPesananAktif();
+          if (p && p.statusBayar !== "LUNAS") {
+            e.preventDefault();
+            tampilkanToast("Salin teks dinonaktifkan pada dokumen yang belum lunas.");
+          }
+        });
+      }
+    });
+
+    /* ================= CETAK & UNDUH DOKUMEN PELANGGAN A4 ================= */
+    function susunHtmlCetakPelangganA4(p) {
+      let totalRincian = 0;
+      const baris = p.tahapanV31.map(function (t, idx) {
+        totalRincian += t.nilai;
+        return "<tr>" +
+          "<td style='text-align:center;'>" + (idx + 1) + "</td>" +
+          "<td><strong>" + t.tahap + "</strong><br/>" + t.uraian + "</td>" +
+          "<td style='text-align:center;'>" + t.hok + "</td>" +
+          "<td style='text-align:right;'>" + formatRupiah(t.nilai) + "</td>" +
+        "</tr>";
+      }).join("");
+
+      return '<div style="font-family:\'Times New Roman\', Times, serif; color:#000; line-height:1.5;">' +
+        '<div style="text-align:center; border-bottom:2px solid #000; padding-bottom:10px; margin-bottom:14px;">' +
+          '<div style="font-size:15pt; font-weight:bold; letter-spacing:0.5px;">KARSAGON DATA CARESTIMASE</div>' +
+          '<div style="font-size:10.5pt;">Sistem Komputasi Rekayasa Teknik Sipil Terpadu &mdash; Standar Dokumen V31</div>' +
+          '<div style="font-size:9.5pt;">Prinsipal Pelaksana &amp; Perencana: Jubel Parningotan Silalahi &bull; Kontak Resmi: 0819 9480 6218</div>' +
+        '</div>' +
+        '<div style="text-align:center; font-weight:bold; font-size:12.5pt; text-decoration:underline; margin-bottom:12px;">' +
+          'LEMBAR RESMI KELUARAN DOKUMEN &amp; BUKTI LUNAS VIRTUAL ACCOUNT' +
+        '</div>' +
+        '<table>' +
+          '<tr><td style="width:28%;"><strong>Nomor Dokumen / Invoice</strong></td><td>' + p.id + ' (STATUS: LUNAS TERVERIFIKASI)</td></tr>' +
+          '<tr><td><strong>Nama Pemesan</strong></td><td>' + p.namaPemesan + ' (' + p.wa + ')</td></tr>' +
+          '<tr><td><strong>Rekening Virtual Account</strong></td><td>' + p.nomorVA + ' &mdash; a.n. ' + p.namaRekeningVA + '</td></tr>' +
+          '<tr><td><strong>Paket &amp; Lingkup Layanan</strong></td><td>' + p.judul + '</td></tr>' +
+          '<tr><td><strong>Catatan Teknis</strong></td><td>' + p.catatan + '</td></tr>' +
+          '<tr><td><strong>Nilai Layanan Terbayar</strong></td><td><strong>' + formatRupiah(p.total) + '</strong></td></tr>' +
+        '</table>' +
+        '<div style="font-weight:bold; margin-top:12px; margin-bottom:4px;">Rincian Analisa Pelaksanaan Realistis 4 Tahap Lapangan (Standar V31):</div>' +
+        '<table>' +
+          '<thead><tr><th style="width:7%;">No</th><th>Tahapan &amp; Uraian Eksekusi</th><th style="width:16%;">Alokasi HOK</th><th style="width:24%;">Estimasi Terukur</th></tr></thead>' +
+          '<tbody>' + baris + '</tbody>' +
+          '<tfoot><tr><th colspan="3" style="text-align:right;">Total Acuan Komputasi 4 Tahap</th><th style="text-align:right;">' + formatRupiah(totalRincian) + '</th></tr></tfoot>' +
+        '</table>' +
+        '<div style="margin-top:14px; font-size:10.5pt;">' +
+          'Dokumen ini diterbitkan secara sah melalui Sistem Terpadu Karsagon DATA Carestimase V31 setelah pelunasan Virtual Account terkonfirmasi penuh.' +
+        '</div>' +
+        '<div style="margin-top:28px; display:flex; justify-content:space-between;">' +
+          '<div style="text-align:center; width:42%;">' +
+            '<div>Pemesan / Pengguna Jasa,</div><br/><br/><br/>' +
+            '<div style="font-weight:bold; text-decoration:underline;">' + p.namaPemesan + '</div>' +
+          '</div>' +
+          '<div style="text-align:center; width:46%;">' +
+            '<div>07 Desember 2026</div>' +
+            '<div>Prinsipal Pelaksana &amp; Perencana,</div><br/><br/><br/>' +
+            '<div style="font-weight:bold; text-decoration:underline;">Jubel Parningotan Silalahi</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function cetakDokumenPelangganA4() {
+      const p = ambilPesananAktif();
+      if (!p || p.statusBayar !== "LUNAS") {
+        tampilkanToast("Dokumen masih terkunci. Silakan selesaikan pembayaran VA terlebih dahulu.");
+        return;
+      }
+      const sheet = document.getElementById("a4PrintSheet");
+      sheet.innerHTML = susunHtmlCetakPelangganA4(p);
+      window.print();
+    }
+
+    function unduhBerkasDokumenPelangganA4() {
+      const p = ambilPesananAktif();
+      if (!p || p.statusBayar !== "LUNAS") return;
+      unduhBerkasHtmlA4(p.id + "_Karsagon_V31_A4.html", susunHtmlCetakPelangganA4(p));
+    }
+
+    function unduhBerkasHtmlA4(namaBerkas, isiBody) {
+      const htmlUtuh =
+        "<!DOCTYPE html><html lang='id'><head><meta charset='UTF-8'><title>" + namaBerkas + "</title>" +
+        "<style>@page{size:A4 portrait;margin:18mm 16mm;}body{font-family:'Times New Roman',Times,serif;color:#000;background:#fff;max-width:210mm;margin:20px auto;padding:20px;font-size:11.5pt;}table{width:100%;border-collapse:collapse;margin:10px 0;}th,td{border:1px solid #000;padding:6px 8px;}</style>" +
+        "</head><body>" + isiBody + "</body></html>";
+      const blob = new Blob([htmlUtuh], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = namaBerkas;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      tampilkanToast("Berkas cetak A4 (" + namaBerkas + ") berhasil diunduh.");
+    }
+
+    /* ================= OTORISASI PIN 1234 & 3 RUANGAN INTERNAL ================= */
+    function bukaModalPin() {
+      if (statusInternalTerbuka) {
+        const area = document.getElementById("areaInternalKantor");
+        if (area) area.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      document.getElementById("pesanErrorPin").style.display = "none";
+      document.getElementById("inputPinKantor").value = "";
+      document.getElementById("modalPinInternal").classList.add("open");
+      setTimeout(function () {
+        document.getElementById("inputPinKantor").focus();
+      }, 80);
+    }
+
+    function tutupModalPin() {
+      document.getElementById("modalPinInternal").classList.remove("open");
+    }
+
+    function verifikasiPinInternal(ev) {
+      ev.preventDefault();
+      const pinInput = document.getElementById("inputPinKantor").value.trim();
+      if (pinInput === PIN_KANTOR_RESMI) {
+        statusInternalTerbuka = true;
+        tutupModalPin();
+        const area = document.getElementById("areaInternalKantor");
+        area.classList.add("unlocked");
+        renderRuangInternal();
+        gambarKanvasStudio();
+        perbaruiDokumenPimpinanA4();
+        tampilkanToast("Akses Internal Kantor dibuka: 3 Ruangan Khusus siap digunakan.");
+        area.scrollIntoView({ behavior: "smooth" });
+      } else {
+        document.getElementById("pesanErrorPin").style.display = "block";
+      }
+    }
+
+    function kunciRuangInternal() {
+      statusInternalTerbuka = false;
+      hentikanPratinjauStudio();
+      document.getElementById("areaInternalKantor").classList.remove("unlocked");
+      tampilkanToast("Ruang Internal Kantor telah dikunci kembali.");
+    }
+
+    function bukaRuangInternal(namaRuang) {
+      ["kerja", "studio", "pimpinan"].forEach(function (r) {
+        document.getElementById("roomBtn-" + r).classList.toggle("active", r === namaRuang);
+        document.getElementById("roomPane-" + r).classList.toggle("active", r === namaRuang);
+      });
+      if (namaRuang === "studio") gambarKanvasStudio();
+      if (namaRuang === "pimpinan") perbaruiDokumenPimpinanA4();
+    }
+
+    function renderRuangInternal() {
+      const grid = document.getElementById("gridEmpatSpesialis");
+      if (grid) {
+        grid.innerHTML = DATA_EMPAT_SPESIALIS.map(function (sp) {
+          const jml = daftarPesanan.filter(function (p) { return p.loket === sp.loket; }).length;
+          return '<div class="specialist-card">' +
+            '<div>' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">' +
+                '<span style="font-family:monospace; font-size:0.76rem; font-weight:800; color:var(--gold-light); background:var(--navy-input); padding:2px 8px; border-radius:4px; border:1px solid var(--gold);">' + sp.kode + ' &bull; ' + sp.loket + '</span>' +
+                '<span style="font-size:0.75rem; color:#86EFAC; font-weight:700;">' + jml + ' Berkas</span>' +
+              '</div>' +
+              '<div style="font-size:0.93rem; font-weight:800; color:var(--text-white); margin-bottom:5px;">' + sp.nama + '</div>' +
+              '<p style="font-size:0.79rem; color:var(--text-muted);">' + sp.tugas + '</p>' +
+            '</div>' +
+            '<div style="font-size:0.75rem; color:var(--gold-light); font-weight:700;">Status: Siaga Operasional V31</div>' +
+          '</div>';
+        }).join("");
+      }
+
+      const tbody = document.getElementById("tabelAntreanInternal");
+      if (tbody) {
+        tbody.innerHTML = daftarPesanan.map(function (p) {
+          const lunas = p.statusBayar === "LUNAS";
+          return "<tr>" +
+            "<td><strong>" + p.id + "</strong></td>" +
+            "<td>" + p.loket + "</td>" +
+            "<td>" + p.namaPemesan + "<br/><span style='color:var(--text-muted);'>" + p.wa + "</span></td>" +
+            "<td style='font-family:monospace;'>" + p.nomorVA + " (" + p.metode + ")</td>" +
+            "<td>" + formatRupiah(p.total) + "</td>" +
+            "<td>" + (lunas ? "<span style='color:#86EFAC;font-weight:800;'>LUNAS</span>" : "<span style='color:var(--gold-light);font-weight:700;'>BELUM LUNAS</span>") + "</td>" +
+            "<td>" +
+              (lunas
+                ? '<button type="button" class="btn btn-outline btn-sm" onclick="bukaPesananDariInternal(\'' + p.id + '\')">Buka Dokumen</button>'
+                : '<button type="button" class="btn btn-green btn-sm" onclick="setujuiLunasInternal(\'' + p.id + '\')">Verifikasi Lunas</button>') +
+            "</td>" +
+          "</tr>";
+        }).join("");
+      }
+
+      const rekapEl = document.getElementById("rekapEksekutifPimpinan");
+      if (rekapEl) {
+        let totalNilai = 0;
+        let totalLunas = 0;
+        let jmlLunas = 0;
+        daftarPesanan.forEach(function (p) {
+          totalNilai += p.total;
+          if (p.statusBayar === "LUNAS") {
+            totalLunas += p.total;
+            jmlLunas++;
+          }
+        });
+        rekapEl.innerHTML =
+          '<div class="calc-card"><div style="font-size:0.76rem;color:var(--text-muted);">Total Pesanan Masuk</div><div style="font-size:1.35rem;font-weight:900;">' + daftarPesanan.length + ' Berkas</div></div>' +
+          '<div class="calc-card"><div style="font-size:0.76rem;color:var(--text-muted);">Total Nilai VA Terbit</div><div style="font-size:1.35rem;font-weight:900;color:var(--gold-light);">' + formatRupiah(totalNilai) + '</div></div>' +
+          '<div class="calc-card"><div style="font-size:0.76rem;color:var(--text-muted);">VA Terverifikasi Lunas</div><div style="font-size:1.35rem;font-weight:900;color:#86EFAC;">' + formatRupiah(totalLunas) + ' (' + jmlLunas + ')</div></div>';
+      }
+    }
+
+    function setujuiLunasInternal(id) {
+      for (let i = 0; i < daftarPesanan.length; i++) {
+        if (daftarPesanan[i].id === id) {
+          daftarPesanan[i].statusBayar = "LUNAS";
+          idPesananAktif = id;
+          break;
+        }
+      }
+      simpanKeLokal();
+      renderSeluruhPortalDanInternal();
+      tampilkanToast("Pesanan " + id + " telah diverifikasi LUNAS dari Ruang Kerja Internal.");
+    }
+
+    function bukaPesananDariInternal(id) {
+      idPesananAktif = id;
+      renderPortalPelanggan();
+      document.getElementById("portalPelanggan").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function eksporCadanganJSON() {
+      const paket = {
+        sistem: "KARSAGON DATA CARESTIMASE V31",
+        tanggalEkspor: "2026-12-07",
+        jumlahPesanan: daftarPesanan.length,
+        pesanan: daftarPesanan
+      };
+      const blob = new Blob([JSON.stringify(paket, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Cadangan_Kantor_Virtual_Karsagon_V31.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      tampilkanToast("Cadangan data JSON berhasil diunduh untuk arsip Google Drive.");
+    }
+
+    /* ================= RUANG STUDIO KARSAGON (16:9, MAKS 150s, 3 SUARA) ================= */
+    function kunciDurasiStudio() {
+      const el = document.getElementById("stDurasi");
+      let val = Number(el.value);
+      if (isNaN(val) || val < 10) val = 10;
+      let terkunci = false;
+      if (val > 150) {
+        val = 150;
+        el.value = "150";
+        terkunci = true;
+      }
+      const info = document.getElementById("stInfoDurasi");
+      if (terkunci) {
+        info.className = "rule-banner amber";
+        info.innerHTML = "&#128274; <strong>Batas Maksimal Tercapai (150 Detik):</strong> Sistem otomatis mengunci durasi pada batas maksimal <strong>150 detik</strong> sesuai standar Studio Karsagon.";
+      } else {
+        info.className = "rule-banner green";
+        info.innerHTML = "&#128274; <strong>Pengunci Durasi Studio V31 Aktif:</strong> Durasi diatur ke <strong>" + val + " detik</strong> (Maksimal 150 detik).";
+      }
+      perbaruiBadgeTimerStudio(studioDetikBerjalan, val);
+      gambarKanvasStudio();
+      return val;
+    }
+
+    function perbaruiBadgeTimerStudio(jalan, total) {
+      function fmt(s) {
+        const m = Math.floor(s / 60);
+        const d = Math.floor(s % 60);
+        return String(m).padStart(2, "0") + ":" + String(d).padStart(2, "0");
+      }
+      const badge = document.getElementById("stTimerBadge");
+      if (badge) badge.textContent = fmt(jalan) + " / " + fmt(total);
+    }
+
+    function muatPresetStudio() {
+      const kode = document.getElementById("stTopik").value;
+      const p = PRESET_STUDIO_V31[kode] || PRESET_STUDIO_V31.FASE1;
+      document.getElementById("stNarasiEN").value = p.en;
+      document.getElementById("stTakarirID").value = p.id;
+      gambarKanvasStudio();
+    }
+
+    function bungkusBarisKanvas(ctx, teks, maxLebar) {
+      const kata = (teks || "").split(" ");
+      const baris = [];
+      let saatIni = "";
+      for (let i = 0; i < kata.length; i++) {
+        const uji = saatIni ? saatIni + " " + kata[i] : kata[i];
+        if (ctx.measureText(uji).width > maxLebar && saatIni) {
+          baris.push(saatIni);
+          saatIni = kata[i];
+        } else {
+          saatIni = uji;
+        }
+      }
+      if (saatIni) baris.push(saatIni);
+      return baris;
+    }
+
+    function gambarKanvasStudio() {
+      const canvas = document.getElementById("studioCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+
+      const kode = document.getElementById("stTopik").value;
+      const preset = PRESET_STUDIO_V31[kode] || PRESET_STUDIO_V31.FASE1;
+      const karakterEl = document.getElementById("stKarakter");
+      const labelKarakter = karakterEl.options[karakterEl.selectedIndex].text.split(" (")[0];
+      const durasi = Math.min(Math.max(Number(document.getElementById("stDurasi").value) || 55, 10), 150);
+      const narasiEN = document.getElementById("stNarasiEN").value;
+      const takarirID = document.getElementById("stTakarirID").value;
+
+      // Background Dark Navy Architectural Gradient
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, "#071324");
+      grad.addColorStop(1, "#0E223D");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle Blueprint Grid
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.08)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 40) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      }
+      for (let y = 0; y < H; y += 40) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+
+      // Top Gold Bar & Header
+      ctx.fillStyle = "#F59E0B";
+      ctx.fillRect(0, 0, W, 6);
+
+      ctx.fillStyle = "#F59E0B";
+      ctx.font = "bold 16px Arial, sans-serif";
+      ctx.fillText("KARSAGON STUDIO 16:9 • ENGINEERING EDUCATION SERIES", 42, 42);
+
+      ctx.fillStyle = "#94A3B8";
+      ctx.font = "bold 14px Arial, sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText(labelKarakter + "  |  MAX LOCK: " + durasi + "s / 150s", W - 42, 42);
+      ctx.textAlign = "left";
+
+      // Main English Headline
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "bold 27px Arial, sans-serif";
+      ctx.fillText(preset.judul, 42, 86);
+
+      ctx.fillStyle = "#FDE68A";
+      ctx.font = "bold 14px Arial, sans-serif";
+      ctx.fillText(preset.subJudul, 42, 112);
+
+      // Technical Diagram Box
+      ctx.fillStyle = "rgba(5, 14, 27, 0.72)";
+      ctx.strokeStyle = "#23436E";
+      ctx.lineWidth = 2;
+      ctx.fillRect(42, 132, W - 84, 210);
+      ctx.strokeRect(42, 132, W - 84, 210);
+
+      // 4 Stage Engineering Visual Blocks inside Diagram
+      const stages = ["1. PREPARATION", "2. INSTALLATION", "3. FINISHING", "4. QC CHECKLIST"];
+      const boxW = 192;
+      for (let s = 0; s < 4; s++) {
+        const bx = 64 + s * 212;
+        const by = 154;
+        ctx.fillStyle = s === 3 ? "rgba(34, 197, 94, 0.2)" : "rgba(245, 158, 11, 0.14)";
+        ctx.strokeStyle = s === 3 ? "#22C55E" : "#F59E0B";
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(bx, by, boxW, 64);
+        ctx.strokeRect(bx, by, boxW, 64);
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "bold 14px Arial, sans-serif";
+        ctx.fillText(stages[s], bx + 14, by + 28);
+        ctx.fillStyle = "#CBD5E1";
+        ctx.font = "12px Arial, sans-serif";
+        ctx.fillText(s === 3 ? "Tape Audit & 6M Retention" : "Net Vol + Real HOK", bx + 14, by + 48);
+      }
+
+      // English Narration Display
+      ctx.fillStyle = "#E2E8F0";
+      ctx.font = "17px Arial, sans-serif";
+      const barisEN = bungkusBarisKanvas(ctx, "[EN Voice] " + narasiEN, W - 128).slice(0, 3);
+      for (let i = 0; i < barisEN.length; i++) {
+        ctx.fillText(barisEN[i], 64, 255 + i * 25);
+      }
+
+      // Animated Audio Progress Bar
+      const rasio = studioSedangPutar ? Math.min(studioDetikBerjalan / durasi, 1) : 0.35;
+      ctx.fillStyle = "#1E293B";
+      ctx.fillRect(42, 356, W - 84, 8);
+      ctx.fillStyle = "#F59E0B";
+      ctx.fillRect(42, 356, (W - 84) * rasio, 8);
+
+      // Indonesian Subtitle Band (Clean Editorial Lower-Third)
+      ctx.fillStyle = "rgba(7, 19, 36, 0.88)";
+      ctx.strokeStyle = "rgba(245, 158, 11, 0.55)";
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(42, 378, W - 84, 96);
+      ctx.strokeRect(42, 378, W - 84, 96);
+
+      ctx.fillStyle = "#FDE68A";
+      ctx.font = "bold 17px Arial, sans-serif";
+      const barisID = bungkusBarisKanvas(ctx, takarirID, W - 120).slice(0, 3);
+      for (let j = 0; j < barisID.length; j++) {
+        ctx.fillText(barisID[j], 60, 408 + j * 24);
+      }
+
+      // Elegant Closing Brand Attribution
+      ctx.fillStyle = "#94A3B8";
+      ctx.font = "bold 13.5px Arial, sans-serif";
+      ctx.fillText("Karsagon DATA Carestimase  •  " + PORTAL_RESMI_GITHUB, 42, 508);
+    }
+
+    function putarPratinjauStudio() {
+      hentikanPratinjauStudio();
+      const durasi = kunciDurasiStudio();
+      const karakter = document.getElementById("stKarakter").value;
+      const teksEN = document.getElementById("stNarasiEN").value.trim();
+      const teksID = document.getElementById("stTakarirID").value.trim();
+
+      studioSedangPutar = true;
+      studioDetikBerjalan = 0;
+      gambarKanvasStudio();
+
+      studioTimerId = setInterval(function () {
+        studioDetikBerjalan += 1;
+        if (studioDetikBerjalan >= durasi) {
+          hentikanPratinjauStudio();
+          tampilkanToast("Pratinjau Studio selesai pada batas durasi " + durasi + " detik.");
+          return;
+        }
+        perbaruiBadgeTimerStudio(studioDetikBerjalan, durasi);
+        gambarKanvasStudio();
+      }, 1000);
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        if (karakter === "ENG_LEAD") {
+          const u1 = new SpeechSynthesisUtterance(teksEN);
+          u1.lang = "en-US";
+          u1.pitch = 0.92;
+          u1.rate = 0.96;
+          window.speechSynthesis.speak(u1);
+        } else if (karakter === "ARA_DUAL") {
+          const uEn = new SpeechSynthesisUtterance(teksEN);
+          uEn.lang = "en-US";
+          const uId = new SpeechSynthesisUtterance(teksID);
+          uId.lang = "id-ID";
+          window.speechSynthesis.speak(uEn);
+          window.speechSynthesis.speak(uId);
+        } else {
+          const uIdLead = new SpeechSynthesisUtterance(teksID);
+          uIdLead.lang = "id-ID";
+          uIdLead.pitch = 0.88;
+          const uEnLead = new SpeechSynthesisUtterance(teksEN);
+          uEnLead.lang = "en-US";
+          uEnLead.pitch = 0.88;
+          window.speechSynthesis.speak(uIdLead);
+          window.speechSynthesis.speak(uEnLead);
+        }
+      }
+      tampilkanToast("Memutar pratinjau Kanvas 16:9 & karakter suara dwibahasa...");
+    }
+
+    function hentikanPratinjauStudio() {
+      if (studioTimerId) {
+        clearInterval(studioTimerId);
+        studioTimerId = null;
+      }
+      studioSedangPutar = false;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      const durasi = Math.min(Math.max(Number(document.getElementById("stDurasi").value) || 55, 10), 150);
+      perbaruiBadgeTimerStudio(0, durasi);
+      gambarKanvasStudio();
+    }
+
+    function unduhPaketStudioJSON() {
+      const durasi = kunciDurasiStudio();
+      const paket = {
+        studio: "Ruang Studio Karsagon V31",
+        rasioKanvas: "16:9",
+        pengunciMaksimalDetik: 150,
+        durasiDipilihDetik: durasi,
+        karakterSuara: document.getElementById("stKarakter").value,
+        narasiInggris: document.getElementById("stNarasiEN").value,
+        takarirIndonesia: document.getElementById("stTakarirID").value,
+        portalResmi: PORTAL_RESMI_GITHUB
+      };
+      const blob = new Blob([JSON.stringify(paket, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Proyek_Studio_Karsagon_16x9.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      tampilkanToast("Konfigurasi Studio 16:9 berhasil disimpan.");
+    }
+
+    /* ================= RUANG PIMPINAN: TERMIN + RETENSI 6 BULAN & A4 HITAM-PUTIH ================= */
+    function susunHtmlDokumenPimpinanA4() {
+      const nomor = document.getElementById("pmNomorDok").value.trim() || "031/SPK-KDC/XII/2026";
+      const klien = document.getElementById("pmNamaKlien").value.trim() || "Pemilik Proyek";
+      const proyek = document.getElementById("pmProyek").value.trim() || "Pekerjaan Konstruksi Terukur";
+      const nilai = Math.max(Number(document.getElementById("pmNilaiKontrak").value) || 0, 0);
+      const durasi = Math.max(Number(document.getElementById("pmDurasiHari").value) || 30, 1);
+
+      const t1 = Number(document.getElementById("pmT1").value) || 0;
+      const t2 = Number(document.getElementById("pmT2").value) || 0;
+      const t3 = Number(document.getElementById("pmT3").value) || 0;
+      const ret = Number(document.getElementById("pmRetensiPersen").value) || 0;
+      const totalPersen = t1 + t2 + t3 + ret;
+
+      const validEl = document.getElementById("pmValidasiTermin");
+      const btnCetak = document.getElementById("btnCetakA4Pimpinan");
+      if (validEl) {
+        if (totalPersen === 100) {
+          validEl.style.color = "#86EFAC";
+          validEl.textContent = "Total Bobot Pembayaran: 100% (Termasuk Retensi Pemeliharaan 6 Bulan sebesar " + ret + "%)";
+          if (btnCetak) btnCetak.disabled = false;
+        } else {
+          validEl.style.color = "#FCA5A5";
+          validEl.textContent = "Perhatian: Total persentase saat ini " + totalPersen + "% (Sesuaikan agar tepat 100%).";
+          if (btnCetak) btnCetak.disabled = true;
+        }
+      }
+
+      return '<div style="font-family:\'Times New Roman\', Times, serif; color:#000000; background:#FFFFFF;">' +
+        '<div style="text-align:center; border-bottom:2px solid #000000; padding-bottom:8px; margin-bottom:12px;">' +
+          '<div style="font-size:14.5pt; font-weight:bold; letter-spacing:0.4px;">KARSAGON DATA CARESTIMASE</div>' +
+          '<div style="font-size:10pt;">Sistem Komputasi Rekayasa Teknik Sipil Terpadu</div>' +
+          '<div style="font-size:9.5pt;">Prinsipal Pelaksana &amp; Perencana: Jubel Parningotan Silalahi &bull; Telepon/WA: 0819 9480 6218</div>' +
+        '</div>' +
+        '<div style="text-align:center; margin-bottom:12px;">' +
+          '<div style="font-size:12pt; font-weight:bold; text-decoration:underline;">SURAT PERJANJIAN KERJA KONSTRUKSI &amp; KETENTUAN TERMIN</div>' +
+          '<div style="font-size:10pt;">Nomor: ' + nomor + '</div>' +
+        '</div>' +
+        '<p style="margin-bottom:8px; text-align:justify;">' +
+          'Pada hari ini, tanggal <strong>07 Desember 2026</strong>, disepakati ketentuan pelaksanaan pekerjaan konstruksi terukur antara <strong>' + klien + '</strong> selaku Pengguna Jasa dan <strong>Jubel Parningotan Silalahi</strong> selaku Prinsipal Pelaksana &amp; Perencana dengan rincian pokok sebagai berikut:' +
+        '</p>' +
+        '<table>' +
+          '<tr><td style="width:32%;"><strong>Lingkup &amp; Lokasi Proyek</strong></td><td>' + proyek + '</td></tr>' +
+          '<tr><td><strong>Nilai Kesepakatan Kontrak</strong></td><td><strong>' + formatRupiah(nilai) + '</strong></td></tr>' +
+          '<tr><td><strong>Jangka Waktu Pelaksanaan</strong></td><td>' + durasi + ' (Hari Kalender) melalui 4 Tahap: Persiapan, Instalasi, Finishing &amp; Checklist QC</td></tr>' +
+          '<tr><td><strong>Jaminan Masa Retensi</strong></td><td><strong>6 (Enam) Bulan / 180 Hari Kalender</strong> sejak Berita Acara Serah Terima Pertama (BAST-1)</td></tr>' +
+        '</table>' +
+        '<div style="font-weight:bold; margin-top:10px; margin-bottom:4px;">Skema Pembayaran Termin Sesuai Bobot Fisik &amp; Retensi Pemeliharaan:</div>' +
+        '<table>' +
+          '<thead><tr><th style="width:8%;">No</th><th>Tahapan Termin &amp; Syarat Pencairan</th><th style="width:14%;">Bobot</th><th style="width:26%;">Nominal (Rp)</th></tr></thead>' +
+          '<tbody>' +
+            '<tr><td style="text-align:center;">1</td><td><strong>Termin I (Persiapan &amp; Pondasi Awal)</strong> — Mobilisasi, pengukuran bouwplank &amp; pekerjaan bawah</td><td style="text-align:center;">' + t1 + '%</td><td style="text-align:right;">' + formatRupiah(nilai * t1 / 100) + '</td></tr>' +
+            '<tr><td style="text-align:center;">2</td><td><strong>Termin II (Instalasi Struktur &amp; Rangka Atap)</strong> — Beton bertulang terpasang, curing &amp; struktur atap</td><td style="text-align:center;">' + t2 + '%</td><td style="text-align:right;">' + formatRupiah(nilai * t2 / 100) + '</td></tr>' +
+            '<tr><td style="text-align:center;">3</td><td><strong>Termin III (Finishing &amp; Lulus Checklist QC)</strong> — Arsitektur, uji rendam 2x24 jam &amp; BAST-1</td><td style="text-align:center;">' + t3 + '%</td><td style="text-align:right;">' + formatRupiah(nilai * t3 / 100) + '</td></tr>' +
+            '<tr><td style="text-align:center;">4</td><td><strong>Retensi Pemeliharaan 6 Bulan</strong> — Dicairkan setelah masa pemeliharaan 180 hari kalender selesai (BAST-2)</td><td style="text-align:center;">' + ret + '%</td><td style="text-align:right;">' + formatRupiah(nilai * ret / 100) + '</td></tr>' +
+          '</tbody>' +
+          '<tfoot><tr><th colspan="2" style="text-align:right;">Total Keseluruhan</th><th style="text-align:center;">' + totalPersen + '%</th><th style="text-align:right;">' + formatRupiah(nilai * totalPersen / 100) + '</th></tr></tfoot>' +
+        '</table>' +
+        '<div style="margin-top:22px; display:flex; justify-content:space-between;">' +
+          '<div style="text-align:center; width:44%;">' +
+            '<div>Pihak Pertama (Pengguna Jasa),</div><br/><br/><br/>' +
+            '<div style="font-weight:bold; text-decoration:underline;">' + klien + '</div>' +
+          '</div>' +
+          '<div style="text-align:center; width:46%;">' +
+            '<div>Pihak Kedua (Prinsipal Pelaksana),</div><br/><br/><br/>' +
+            '<div style="font-weight:bold; text-decoration:underline;">Jubel Parningotan Silalahi</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function perbaruiDokumenPimpinanA4() {
+      const target = document.getElementById("pratinjauKertasPimpinanA4");
+      if (!target) return;
+      target.innerHTML = susunHtmlDokumenPimpinanA4();
+    }
+
+    function cetakDokumenPimpinanA4() {
+      const sheet = document.getElementById("a4PrintSheet");
+      sheet.innerHTML = susunHtmlDokumenPimpinanA4();
+      window.print();
+    }
+
+    function unduhDokumenPimpinanA4() {
+      unduhBerkasHtmlA4("Dokumen_Resmi_SPK_Retensi6Bulan_Karsagon_A4.html", susunHtmlDokumenPimpinanA4());
+    }
+
+    function renderSeluruhPortalDanInternal() {
+      renderPortalPelanggan();
+      renderRuangInternal();
+    }
+
+    /* ================= INISIALISASI AWAL ================= */
+    window.addEventListener("load", function () {
+      muatDariLokal();
+      bangunLapisanWatermark();
+      hitungLoket1();
+      perbaruiAturanLoket2();
+      cekRadiusLoket3();
+      hitungLoket4();
+      renderSeluruhPortalDanInternal();
+      gambarKanvasStudio();
+      perbaruiDokumenPimpinanA4();
+    });
+  </script>
+</body>
+</html>
